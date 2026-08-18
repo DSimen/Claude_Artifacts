@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Ficha Tecnica</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+  :root{
+    --ink:#16211C;
+    --ink-soft:#4B584C;
+    --ink-faint:#7A867B;
+    --paper:#FFFFFF;
+    --surface-2:#F1F3EF;
+    --line:#D8DED4;
+    --brand:#1E3A5F;
+    --brand-soft:#E7EDF3;
+    --brand-2:#7A1F2B;
+    --brand-2-soft:#F3E4E4;
+    --low:#2F7A4F; --low-soft:#E3F0E7;
+    --med:#96690B; --med-soft:#F5EBD6;
+    --high:#A63232; --high-soft:#F5E2E2;
+  }
+  *{box-sizing:border-box;}
+  @page{ size: Letter; margin: 15mm 14mm 16mm 14mm; }
+  html,body{ margin:0; padding:0; background:var(--paper); color:var(--ink); }
+  body{
+    font-family:"Public Sans", system-ui, sans-serif;
+    font-size:9.6pt;
+    line-height:1.42;
+  }
+  h1,h2,h3{ font-family:"Source Serif 4", Georgia, serif; font-weight:600; color:var(--ink); margin:0; }
+  .mono{ font-family:"IBM Plex Mono", ui-monospace, monospace; }
+
+  /* ---- Header ---- */
+  .masthead{
+    display:flex; justify-content:space-between; align-items:flex-end;
+    border-bottom:2.5pt solid var(--brand); padding-bottom:8pt; margin-bottom:12pt;
+  }
+  .masthead .eyebrow{
+    font-family:"IBM Plex Mono",monospace; font-size:7.2pt; letter-spacing:.09em; text-transform:uppercase;
+    color:var(--brand-2); margin-bottom:4pt;
+  }
+  .masthead h1{ font-size:19pt; max-width:340pt; }
+  .masthead .meta{ text-align:right; font-size:7.8pt; color:var(--ink-faint); font-family:"IBM Plex Mono",monospace; line-height:1.6; }
+
+  /* ---- Intro box ---- */
+  .intro{
+    background:var(--surface-2); border:0.75pt solid var(--line); border-left:3pt solid var(--brand);
+    border-radius:3pt; padding:8pt 10pt; margin-bottom:11pt;
+  }
+  .intro p{ margin:0; color:var(--ink); font-size:9.4pt; }
+
+  section{ margin-bottom:12pt; }
+  .section-head{
+    display:flex; align-items:baseline; gap:6pt; border-bottom:0.75pt solid var(--line);
+    padding-bottom:3pt; margin-bottom:7pt;
+  }
+  .section-head .num{ font-family:"IBM Plex Mono",monospace; color:var(--brand-2); font-size:8.5pt; font-weight:600; }
+  .section-head h2{ font-size:11.5pt; }
+
+  p{ margin:0 0 5pt; color:var(--ink-soft); }
+
+  /* ---- Glossary ---- */
+  .glossary{ display:grid; grid-template-columns: 1fr 1fr; gap:5pt 14pt; }
+  .gterm{ font-size:9pt; break-inside:avoid; }
+  .gterm b{ color:var(--ink); font-weight:700; }
+  .gterm .def{ color:var(--ink-soft); }
+
+  /* ---- Legal list ---- */
+  .legal{ display:grid; gap:4pt; }
+  .legal-row{ display:grid; grid-template-columns:78pt 1fr; gap:8pt; font-size:9pt; align-items:baseline; }
+  .legal-row .art{ font-family:"IBM Plex Mono",monospace; font-weight:600; color:var(--brand-2); }
+  .legal-row .txt{ color:var(--ink-soft); }
+
+  /* ---- Tabs table ---- */
+  table.tabs{ width:100%; border-collapse:collapse; font-size:8.4pt; }
+  table.tabs th{
+    background:var(--brand); color:#fff; text-align:left; font-family:"IBM Plex Mono",monospace;
+    font-size:6.8pt; text-transform:uppercase; letter-spacing:.04em; padding:4pt 5pt; font-weight:600;
+  }
+  table.tabs td{ padding:4.5pt 5pt; border-bottom:0.6pt solid var(--line); vertical-align:top; color:var(--ink-soft); }
+  table.tabs tr:nth-child(even) td{ background:#FAFBF9; }
+  table.tabs td.tab-name{ font-family:"IBM Plex Mono",monospace; font-weight:600; color:var(--ink); white-space:nowrap; }
+  table.tabs td.fund{ font-family:"IBM Plex Mono",monospace; font-size:7.6pt; color:var(--brand-2); white-space:nowrap; }
+
+  /* ---- Risk diagram ---- */
+  .risk-flow{ display:flex; align-items:stretch; gap:6pt; margin-top:4pt; }
+  .rf-factors{ display:grid; grid-template-columns:1fr 1fr; gap:4pt; flex:1.3; }
+  .rf-card{ border:0.75pt solid var(--line); border-radius:3pt; padding:5pt 6pt; background:var(--surface-2); }
+  .rf-card .name{ font-size:8.2pt; font-weight:600; color:var(--ink); }
+  .rf-card .weight{ font-family:"IBM Plex Mono",monospace; font-size:8pt; color:var(--brand-2); font-weight:600; }
+  .rf-arrow{ display:flex; align-items:center; justify-content:center; font-size:14pt; color:var(--ink-faint); flex:0.25; }
+  .rf-bands{ flex:0.9; display:flex; flex-direction:column; gap:4pt; justify-content:center; }
+  .band{ border-radius:3pt; padding:4pt 7pt; font-size:8pt; font-weight:600; display:flex; justify-content:space-between; }
+  .band.low{ background:var(--low-soft); color:var(--low); }
+  .band.med{ background:var(--med-soft); color:var(--med); }
+  .band.high{ background:var(--high-soft); color:var(--high); }
+  .override-note{
+    margin-top:6pt; font-size:8pt; background:var(--brand-2-soft); border-left:2.5pt solid var(--brand-2);
+    padding:5pt 7pt; border-radius:2pt; color:var(--ink);
+  }
+  .override-note b{ color:var(--brand-2); }
+
+  footer{
+    margin-top:10pt; padding-top:6pt; border-top:0.75pt solid var(--line);
+    font-size:7.6pt; color:var(--ink-faint); display:flex; justify-content:space-between;
+  }
+  .page-break{ break-before:page; }
+</style>
+</head>
+<body>
+
+  <div class="masthead">
+    <div>
+      <div class="eyebrow">Sistema de Cumplimiento PLD/FT &middot; Fase 1</div>
+      <h1>Ficha Tecnica del Proyecto</h1>
+    </div>
+    <div class="meta">
+      Hoja de calculo estructurada<br>
+      Version: 18 ago 2026<br>
+      Fundamento: LFPIORPI y Reglas de Caracter General (DOF 07/08/2026)
+    </div>
+  </div>
+
+  <div class="intro">
+    <p><b>&iquest;Que es esto?</b> Es la herramienta de control interno que exige la ley a quien realiza &laquo;Actividades Vulnerables&raquo; &mdash;negocios o profesiones expuestos a que alguien use sus operaciones para lavar dinero o financiar el terrorismo&mdash;. Junta en un solo archivo el expediente de cada cliente, sus operaciones, una calificacion de riesgo automatica y las alertas que hay que atender, siguiendo paso a paso lo que piden el SAT y la UIF.</p>
+  </div>
+
+  <section>
+    <div class="section-head"><span class="num">01</span><h2>Conceptos basicos</h2></div>
+    <div class="glossary">
+      <div class="gterm"><b>PLD/FT.</b> <span class="def">Prevencion de Lavado de Dinero y Financiamiento al Terrorismo &mdash; el objetivo de toda esta normativa.</span></div>
+      <div class="gterm"><b>Actividad Vulnerable.</b> <span class="def">Negocio o profesion que la ley identifica como expuesto a ser usado para lavar dinero (venta de inmuebles, joyeria, blindaje, activos virtuales, entre otras). Estan listadas en el Art. 17 de la LFPIORPI.</span></div>
+      <div class="gterm"><b>LFPIORPI.</b> <span class="def">Ley Federal para la Prevencion e Identificacion de Operaciones con Recursos de Procedencia Ilicita &mdash; la ley marco de todo el sistema.</span></div>
+      <div class="gterm"><b>UIF.</b> <span class="def">Unidad de Inteligencia Financiera (Secretaria de Hacienda) &mdash; la autoridad que recibe los Avisos.</span></div>
+      <div class="gterm"><b>UMA.</b> <span class="def">Unidad de Medida y Actualizacion &mdash; valor de referencia en pesos que la ley usa para fijar montos (2026: $117.31 MXN/dia). Los umbrales se expresan en "veces UMA", no en pesos fijos.</span></div>
+      <div class="gterm"><b>Umbral de identificacion.</b> <span class="def">Monto a partir del cual hay que pedirle identificacion oficial al cliente antes de operar.</span></div>
+      <div class="gterm"><b>Umbral de aviso.</b> <span class="def">Monto a partir del cual la operacion debe reportarse a la UIF mediante un Aviso.</span></div>
+      <div class="gterm"><b>PEP.</b> <span class="def">Persona Politicamente Expuesta &mdash; funcionario publico o persona cercana a el; exige revision reforzada permanente.</span></div>
+      <div class="gterm"><b>Beneficiario Controlador.</b> <span class="def">La persona fisica que en realidad controla o se beneficia de un cliente, aunque no aparezca en el contrato.</span></div>
+      <div class="gterm"><b>Grado de riesgo.</b> <span class="def">Clasificacion &mdash;Bajo, Medio o Alto&mdash; que la ley exige asignar a cada cliente para decidir cuanta revision necesita y cada cuando se le revisa de nuevo.</span></div>
+      <div class="gterm"><b>Manual de Politicas Internas.</b> <span class="def">El documento formal que describe por escrito todo este proceso; el SAT o la UIF pueden pedirlo en cualquier momento.</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="num">02</span><h2>Fundamento legal</h2></div>
+    <div class="legal">
+      <div class="legal-row"><span class="art">Art. 17</span><span class="txt">LFPIORPI &mdash; define cuales actividades son "vulnerables" y en que monto obligan a identificar al cliente o presentar Aviso.</span></div>
+      <div class="legal-row"><span class="art">Art. 32</span><span class="txt">LFPIORPI &mdash; prohibe pagar o aceptar en efectivo o metales preciosos ciertos actos por encima de un limite (independiente del Art. 17).</span></div>
+      <div class="legal-row"><span class="art">Art. 37</span><span class="txt">Reglas de Caracter General &mdash; obliga a tener un Manual de Politicas Internas con la metodologia de riesgo, dentro de los 90 dias naturales del alta.</span></div>
+      <div class="legal-row"><span class="art">Art. 37 Bis</span><span class="txt">Reglas de Caracter General &mdash; lista los 14 contenidos minimos de ese Manual (identificacion, clasificacion de riesgo, PEP, listas, avisos, capacitacion, auditoria, confidencialidad, etc.). Este archivo se diseno para cubrir cada uno de esos 14 puntos.</span></div>
+    </div>
+  </section>
+
+  <div class="page-break"></div>
+
+  <section>
+    <div class="section-head"><span class="num">03</span><h2>Las 9 pestanas del archivo</h2></div>
+    <table class="tabs">
+      <thead>
+        <tr><th style="width:15%">Pestana</th><th style="width:34%">Para que sirve</th><th style="width:34%">Que toma en cuenta</th><th style="width:17%">Fundamento</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="tab-name">Portada</td>
+          <td>Indice del archivo, convencion de colores y el objetivo general del proyecto.</td>
+          <td>&mdash;</td>
+          <td class="fund">&mdash;</td>
+        </tr>
+        <tr>
+          <td class="tab-name">00_Parametros</td>
+          <td>Define las "reglas del juego": aqui se ajustan los pesos de riesgo, los umbrales legales y las bandas &mdash;sin tocar formulas.</td>
+          <td>Pesos de los 4 factores de riesgo, catalogo de 12 indicadores, bandas Bajo/Medio/Alto, tablas de umbrales del Art. 17 y del Art. 32.</td>
+          <td class="fund">Art. 37, 17, 32</td>
+        </tr>
+        <tr>
+          <td class="tab-name">01_Expedientes</td>
+          <td>El expediente unico de cada cliente: quien es, y los datos que alimentan su calificacion de riesgo.</td>
+          <td>Identificacion, tipo de persona, beneficiario controlador, PEP, los 12 indicadores de riesgo, vigencia de documentos.</td>
+          <td class="fund">37 Bis I, VII</td>
+        </tr>
+        <tr>
+          <td class="tab-name">02_Perfil_Operaciones</td>
+          <td>Compara lo que el cliente dijo que iba a hacer contra lo que realmente hace.</td>
+          <td>Monto y frecuencia esperados vs. operaciones reales; detecta desviaciones y acumula montos mensuales contra el umbral de Aviso.</td>
+          <td class="fund">37 Bis V, VIII</td>
+        </tr>
+        <tr>
+          <td class="tab-name">03_Motor_Riesgo</td>
+          <td>Calcula automaticamente el grado de riesgo de cada cliente, sin intervencion manual.</td>
+          <td>Promedio de los 4 factores, puntaje ponderado 0-100, y overrides automaticos (PEP, listas, efectivo/metales, geografia).</td>
+          <td class="fund">37 Bis II, III</td>
+        </tr>
+        <tr>
+          <td class="tab-name">04_Alertas</td>
+          <td>La bandeja de pendientes: todo lo que detecto el sistema y que un analista debe revisar y cerrar.</td>
+          <td>Tipo de alerta, estatus (pendiente / en revision / desestimada / aviso generado), responsable, justificacion.</td>
+          <td class="fund">37 Bis IV, VI, IX</td>
+        </tr>
+        <tr>
+          <td class="tab-name">05_Listas_PEP</td>
+          <td>Las listas contra las que el motor de riesgo cruza automaticamente el nombre de cada cliente.</td>
+          <td>Personas Politicamente Expuestas (cargo, pais) y personas bloqueadas o de interes (lista de origen: OFAC, ONU, nacional).</td>
+          <td class="fund">37 Bis IV, IX</td>
+        </tr>
+        <tr>
+          <td class="tab-name">06_Efectivo_Metales</td>
+          <td>Vigila especificamente las operaciones en efectivo y con metales preciosos o joyeria.</td>
+          <td>Monto convertido a UMA, comparado contra dos limites distintos: identificacion/Aviso y restriccion de pago en efectivo; acumulado mensual por cliente.</td>
+          <td class="fund">Art. 17-VI, 32-III</td>
+        </tr>
+        <tr>
+          <td class="tab-name">07_Dashboard</td>
+          <td>Vista rapida de todo el sistema para saber, de un vistazo, que necesita atencion hoy.</td>
+          <td>Clientes por grado de riesgo, alertas abiertas, documentos por vencer, operaciones que exceden el limite de efectivo.</td>
+          <td class="fund">&mdash;</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="page-break"></div>
+
+  <section>
+    <div class="section-head"><span class="num">04</span><h2>Como se calcula el riesgo, en simple</h2></div>
+    <p>Cada cliente se califica con cuatro factores. Cada uno pesa distinto porque no todos exponen igual al negocio; los pesos se pueden ajustar en <span class="mono">00_Parametros</span>.</p>
+    <div class="risk-flow">
+      <div class="rf-factors">
+        <div class="rf-card"><div class="name">Cliente</div><div class="weight">30%</div></div>
+        <div class="rf-card"><div class="name">Producto / Actividad</div><div class="weight">25%</div></div>
+        <div class="rf-card"><div class="name">Canal de contacto</div><div class="weight">15%</div></div>
+        <div class="rf-card"><div class="name">Geografia</div><div class="weight">30%</div></div>
+      </div>
+      <div class="rf-arrow">&rarr;</div>
+      <div class="rf-bands">
+        <div class="band low"><span>Bajo</span><span>20&ndash;45</span></div>
+        <div class="band med"><span>Medio</span><span>46&ndash;70</span></div>
+        <div class="band high"><span>Alto</span><span>71&ndash;100</span></div>
+      </div>
+    </div>
+    <div class="override-note"><b>Excepcion importante:</b> sin importar el puntaje, el sistema clasifica al cliente como <b>Alto</b> automaticamente si es PEP, coincide con una lista de interes, excede el limite de pago en efectivo, u opera desde una zona de alto riesgo. Estas banderas nunca se promedian con las demas &mdash; son un veto, no un voto.</p></div>
+  </section>
+
+  <section>
+    <div class="section-head"><span class="num">05</span><h2>Que sigue</h2></div>
+    <p>Esta ficha describe la <b>Fase 1</b>: una hoja de calculo estructurada que ya cubre los 14 puntos del Art. 37 Bis y los umbrales vigentes. Es un punto de partida funcional, pensado para operarse manualmente por una o pocas personas. La <b>Fase 2</b> replicara este mismo diseno &mdash;misma metodologia, mismos umbrales, mismas alertas&mdash; en una solucion low-code con automatizacion, multiples usuarios y notificaciones en tiempo real.</p>
+  </section>
+
+  <footer>
+    <span>Documento de apoyo interno &mdash; no constituye asesoria legal.</span>
+    <span>Fuente de umbrales: Portal de Prevencion de Lavado de Dinero, SAT (sppld.sat.gob.mx)</span>
+  </footer>
+
+</body>
+</html>

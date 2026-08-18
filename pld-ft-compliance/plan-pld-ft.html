@@ -1,0 +1,838 @@
+<title>Plan de Cumplimiento PLD/FT</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+  :root{
+    --paper:#EEF1EC;
+    --surface:#FFFFFF;
+    --surface-2:#E3E9E1;
+    --ink:#16211C;
+    --ink-soft:#4B584C;
+    --ink-faint:#7A867B;
+    --line:#CCD4C8;
+    --brand:#1E3A5F;
+    --brand-soft:#E7EDF3;
+    --brand-2:#7A1F2B;
+    --brand-2-soft:#F3E4E4;
+    --risk-low:#2F7A4F;
+    --risk-low-soft:#E3F0E7;
+    --risk-med:#96690B;
+    --risk-med-soft:#F5EBD6;
+    --risk-high:#A63232;
+    --risk-high-soft:#F5E2E2;
+    --code-bg:#E3E9E1;
+    --shadow: 0 1px 2px rgba(22,33,28,0.06), 0 6px 20px rgba(22,33,28,0.05);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --paper:#12171A;
+      --surface:#1A2124;
+      --surface-2:#212A2A;
+      --ink:#E7ECE5;
+      --ink-soft:#A8B3A6;
+      --ink-faint:#78857A;
+      --line:#2C3733;
+      --brand:#7FA6D1;
+      --brand-soft:#1D2C3B;
+      --brand-2:#DD8E97;
+      --brand-2-soft:#3A2226;
+      --risk-low:#5CBC85;
+      --risk-low-soft:#1B3226;
+      --risk-med:#E0AC4E;
+      --risk-med-soft:#382C17;
+      --risk-high:#E37A7A;
+      --risk-high-soft:#3A2020;
+      --code-bg:#212A2A;
+      --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 6px 20px rgba(0,0,0,0.25);
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#12171A;
+    --surface:#1A2124;
+    --surface-2:#212A2A;
+    --ink:#E7ECE5;
+    --ink-soft:#A8B3A6;
+    --ink-faint:#78857A;
+    --line:#2C3733;
+    --brand:#7FA6D1;
+    --brand-soft:#1D2C3B;
+    --brand-2:#DD8E97;
+    --brand-2-soft:#3A2226;
+    --risk-low:#5CBC85;
+    --risk-low-soft:#1B3226;
+    --risk-med:#E0AC4E;
+    --risk-med-soft:#382C17;
+    --risk-high:#E37A7A;
+    --risk-high-soft:#3A2020;
+    --code-bg:#212A2A;
+    --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 6px 20px rgba(0,0,0,0.25);
+  }
+
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  @media (prefers-reduced-motion: no-preference){
+    html{scroll-behavior:smooth;}
+  }
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Public Sans", system-ui, -apple-system, sans-serif;
+    font-size:16px;
+    line-height:1.6;
+  }
+  a{color:var(--brand);}
+  h1,h2,h3,h4{
+    font-family:"Source Serif 4", Georgia, serif;
+    font-weight:600;
+    text-wrap:balance;
+    color:var(--ink);
+    line-height:1.22;
+  }
+  code, .mono, .cite, .tag, th abbr{
+    font-family:"IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
+  }
+  .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+
+  /* ---------- Header ---------- */
+  .masthead{
+    border-bottom:1px solid var(--line);
+    background:var(--surface);
+  }
+  .masthead-inner{
+    max-width:1180px;
+    margin:0 auto;
+    padding:2.6rem 2rem 2.2rem;
+  }
+  .eyebrow{
+    font-family:"IBM Plex Mono", monospace;
+    font-size:.72rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--brand-2);
+    display:flex;
+    align-items:center;
+    gap:.55rem;
+    margin-bottom:.9rem;
+  }
+  .eyebrow::before{
+    content:"";
+    width:.55rem;height:.55rem;
+    background:var(--brand-2);
+    border-radius:1px;
+    transform:rotate(45deg);
+    flex:none;
+  }
+  .masthead h1{
+    font-size:clamp(1.9rem, 1.4rem + 2vw, 2.7rem);
+    margin:0 0 .6rem;
+    max-width:20ch;
+  }
+  .masthead p.lede{
+    max-width:62ch;
+    color:var(--ink-soft);
+    font-size:1.05rem;
+    margin:0 0 1.4rem;
+  }
+  .meta-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:.6rem;
+    font-size:.82rem;
+  }
+  .meta-chip{
+    border:1px solid var(--line);
+    background:var(--surface-2);
+    color:var(--ink-soft);
+    padding:.32rem .7rem;
+    border-radius:99px;
+    font-family:"IBM Plex Mono", monospace;
+    font-size:.72rem;
+    letter-spacing:.02em;
+  }
+  .meta-chip b{color:var(--ink); font-weight:600;}
+
+  /* ---------- Layout ---------- */
+  .page{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 2rem 5rem;
+    display:grid;
+    grid-template-columns:230px minmax(0,1fr);
+    gap:3rem;
+    align-items:start;
+  }
+  nav.toc{
+    position:sticky;
+    top:1.6rem;
+    padding-top:2.4rem;
+    font-size:.87rem;
+  }
+  nav.toc .toc-title{
+    font-family:"IBM Plex Mono", monospace;
+    font-size:.7rem;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+    margin-bottom:.8rem;
+  }
+  nav.toc ul{list-style:none;margin:0;padding:0;border-left:1px solid var(--line);}
+  nav.toc li a{
+    display:block;
+    padding:.36rem 0 .36rem .9rem;
+    margin-left:-1px;
+    border-left:2px solid transparent;
+    color:var(--ink-soft);
+    text-decoration:none;
+  }
+  nav.toc li a:hover{color:var(--ink);}
+  nav.toc li a.active{
+    color:var(--brand);
+    border-left-color:var(--brand);
+    font-weight:600;
+  }
+  nav.toc li.sub a{padding-left:1.7rem; font-size:.82rem;}
+
+  main{padding-top:2.4rem; min-width:0;}
+  section{margin-bottom:4.2rem; scroll-margin-top:1.4rem;}
+  section > .section-head{
+    display:flex;
+    align-items:baseline;
+    gap:.8rem;
+    margin-bottom:1.1rem;
+    padding-bottom:.8rem;
+    border-bottom:1px solid var(--line);
+  }
+  section > .section-head .num{
+    font-family:"IBM Plex Mono", monospace;
+    color:var(--brand-2);
+    font-size:1rem;
+    font-weight:600;
+  }
+  section > .section-head h2{font-size:1.5rem; margin:0;}
+  section h3{font-size:1.15rem; margin:2rem 0 .7rem;}
+  section h4{font-size:.98rem; margin:1.4rem 0 .5rem; color:var(--brand);}
+  main p{max-width:72ch; color:var(--ink-soft);}
+  main p b, main li b{color:var(--ink); font-weight:600;}
+  main ul, main ol{max-width:72ch; color:var(--ink-soft); padding-left:1.3rem;}
+  main li{margin-bottom:.4rem;}
+  main li::marker{color:var(--ink-faint);}
+
+  /* ---------- Cards / modules ---------- */
+  .module{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:1.4rem 1.6rem 1.6rem;
+    margin:1.3rem 0;
+    box-shadow:var(--shadow);
+  }
+  .module-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:1rem;
+    flex-wrap:wrap;
+    margin-bottom:.5rem;
+  }
+  .module-head h4{margin:0; font-size:1.05rem; color:var(--ink);}
+  .module-num{
+    font-family:"IBM Plex Mono", monospace;
+    font-size:.7rem;
+    color:var(--ink-faint);
+    letter-spacing:.06em;
+  }
+  .module p{margin:.3rem 0 .8rem; font-size:.95rem;}
+  .module ul{margin:0; font-size:.92rem;}
+  .fuente{
+    margin-top:.9rem;
+    padding-top:.7rem;
+    border-top:1px dashed var(--line);
+    font-family:"IBM Plex Mono", monospace;
+    font-size:.72rem;
+    color:var(--brand-2);
+    letter-spacing:.01em;
+  }
+
+  /* ---------- Callouts ---------- */
+  .callout{
+    border:1px solid var(--line);
+    border-left:3px solid var(--brand);
+    background:var(--brand-soft);
+    border-radius:6px;
+    padding:1rem 1.3rem;
+    margin:1.3rem 0;
+    font-size:.92rem;
+  }
+  .callout.warn{border-left-color:var(--brand-2); background:var(--brand-2-soft);}
+  .callout p{margin:0; max-width:none; color:var(--ink);}
+  .callout p + p{margin-top:.5rem;}
+  .callout .callout-title{
+    font-family:"IBM Plex Mono", monospace;
+    font-size:.72rem;
+    text-transform:uppercase;
+    letter-spacing:.1em;
+    color:var(--brand-2);
+    margin-bottom:.4rem;
+    display:block;
+  }
+  .callout.warn .callout-title{color:var(--brand-2);}
+
+  /* ---------- Tables ---------- */
+  .table-wrap{overflow-x:auto; margin:1.2rem 0; border:1px solid var(--line); border-radius:8px;}
+  table{border-collapse:collapse; width:100%; min-width:560px; font-size:.87rem; background:var(--surface);}
+  thead th{
+    text-align:left;
+    background:var(--surface-2);
+    color:var(--ink-soft);
+    font-family:"IBM Plex Mono", monospace;
+    font-size:.68rem;
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    font-weight:600;
+    padding:.65rem .8rem;
+    border-bottom:1px solid var(--line);
+    white-space:nowrap;
+  }
+  tbody td{
+    padding:.62rem .8rem;
+    border-bottom:1px solid var(--line);
+    color:var(--ink-soft);
+    vertical-align:top;
+  }
+  tbody tr:last-child td{border-bottom:none;}
+  tbody td.k{font-family:"IBM Plex Mono", monospace; color:var(--ink); white-space:nowrap; font-size:.82rem;}
+  tbody td b{color:var(--ink);}
+  .num-cell{font-variant-numeric:tabular-nums; font-family:"IBM Plex Mono", monospace;}
+
+  .pill{
+    display:inline-block;
+    padding:.14rem .55rem;
+    border-radius:99px;
+    font-family:"IBM Plex Mono", monospace;
+    font-size:.7rem;
+    font-weight:600;
+    letter-spacing:.02em;
+    white-space:nowrap;
+  }
+  .pill.low{background:var(--risk-low-soft); color:var(--risk-low);}
+  .pill.med{background:var(--risk-med-soft); color:var(--risk-med);}
+  .pill.high{background:var(--risk-high-soft); color:var(--risk-high);}
+
+  /* ---------- Weight bars ---------- */
+  .factor-card{
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:1.1rem 1.3rem 1.3rem;
+    margin:1rem 0;
+    background:var(--surface);
+  }
+  .factor-top{display:flex; justify-content:space-between; align-items:baseline; gap:1rem; flex-wrap:wrap;}
+  .factor-top h4{margin:0; color:var(--ink);}
+  .factor-weight{font-family:"IBM Plex Mono", monospace; font-size:.82rem; color:var(--brand-2); font-weight:600;}
+  .bar-track{height:6px; background:var(--surface-2); border-radius:99px; margin:.6rem 0 .9rem; overflow:hidden;}
+  .bar-fill{height:100%; background:var(--brand-2); border-radius:99px;}
+  .factor-card p{font-size:.9rem; margin:.2rem 0 0;}
+
+  /* ---------- Phase timeline ---------- */
+  .phases{display:grid; gap:1rem; margin:1.4rem 0;}
+  .phase{
+    display:grid;
+    grid-template-columns:100px 1fr;
+    gap:1.2rem;
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:1.1rem 1.3rem;
+    background:var(--surface);
+  }
+  .phase .when{
+    font-family:"IBM Plex Mono", monospace;
+    font-size:.76rem;
+    color:var(--brand);
+    font-weight:600;
+    line-height:1.4;
+  }
+  .phase h4{margin:0 0 .35rem; font-size:1rem;}
+  .phase p{margin:0; font-size:.9rem;}
+
+  /* ---------- Footer / next steps ---------- */
+  .steps-list{list-style:none; padding:0; margin:1.2rem 0; display:grid; gap:.7rem;}
+  .steps-list li{
+    display:flex; gap:.8rem;
+    border:1px solid var(--line);
+    background:var(--surface);
+    border-radius:8px;
+    padding:.8rem 1rem;
+    font-size:.92rem;
+    color:var(--ink-soft);
+  }
+  .steps-list .n{
+    font-family:"IBM Plex Mono", monospace;
+    color:var(--brand-2);
+    font-weight:600;
+    flex:none;
+  }
+  footer.doc-footer{
+    max-width:72ch;
+    border-top:1px solid var(--line);
+    margin-top:2.5rem;
+    padding-top:1.4rem;
+    font-size:.85rem;
+    color:var(--ink-faint);
+  }
+
+  @media (max-width: 860px){
+    .page{grid-template-columns:1fr; padding:0 1.2rem 3.5rem;}
+    nav.toc{
+      position:static;
+      padding-top:1.4rem;
+      border-bottom:1px solid var(--line);
+      padding-bottom:1rem;
+      margin-bottom:.5rem;
+    }
+    nav.toc ul{
+      display:flex; flex-wrap:nowrap; overflow-x:auto;
+      border-left:none; gap:.3rem; padding-bottom:.3rem;
+    }
+    nav.toc li.sub{display:none;}
+    nav.toc li a{
+      border-left:none; border-bottom:2px solid transparent;
+      white-space:nowrap; padding:.3rem .7rem;
+      background:var(--surface-2); border-radius:6px;
+    }
+    nav.toc li a.active{border-bottom-color:var(--brand); background:var(--brand-soft);}
+    .masthead-inner{padding:2rem 1.2rem 1.6rem;}
+    main{padding-top:1.4rem;}
+    .phase{grid-template-columns:1fr;}
+  }
+</style>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="eyebrow">Reforma a las Reglas de Carácter General · LFPIORPI</div>
+    <h1>Plan de acción — Sistema de cumplimiento PLD/FT</h1>
+    <p class="lede">Blueprint para una herramienta digital de identificación de clientes, monitoreo de perfil transaccional, gestión de riesgos y generación de alertas, más el diseño de la metodología de riesgo y la estructura del Manual de Políticas Internas conforme a los artículos 37 y 37 Bis.</p>
+    <div class="meta-row">
+      <span class="meta-chip">Estado: <b>borrador para revisión</b></span>
+      <span class="meta-chip">Fecha: <b>17 ago 2026</b></span>
+      <span class="meta-chip">Base normativa: <b>DOF 07/08/2026 · Cap. X, Art. 37 y 37 Bis</b></span>
+      <span class="meta-chip">Siguiente paso: <b>aprobación para construir</b></span>
+      <span class="meta-chip">UMA 2026: <b>$117.31 MXN/día</b></span>
+    </div>
+  </div>
+</header>
+
+<div class="page">
+  <nav class="toc" aria-label="Contenido">
+    <div class="toc-title">Contenido</div>
+    <ul id="toc-list">
+      <li><a href="#contexto">1. Contexto y objetivo</a></li>
+      <li><a href="#sistema">2. El sistema digital</a></li>
+      <li class="sub"><a href="#modulos">2.1 Seis módulos</a></li>
+      <li class="sub"><a href="#fases">2.2 Fases de construcción</a></li>
+      <li><a href="#metodologia">3. Metodología de riesgo</a></li>
+      <li class="sub"><a href="#factores">3.1 Factores de riesgo</a></li>
+      <li class="sub"><a href="#calificacion">3.2 Calificación y bandas</a></li>
+      <li class="sub"><a href="#mitigantes">3.3 Mitigantes y periodicidad</a></li>
+      <li><a href="#manual">4. Manual de Políticas Internas</a></li>
+      <li class="sub"><a href="#art37">4.1 Requisitos del Art. 37</a></li>
+      <li class="sub"><a href="#matriz">4.2 Matriz Art. 37 Bis (I–XIV)</a></li>
+      <li class="sub"><a href="#complementarias">4.3 Disposiciones complementarias</a></li>
+      <li><a href="#umbrales">5. Umbrales normativos</a></li>
+      <li class="sub"><a href="#tabla-umbrales">5.1 Tabla Art. 17 LFPIORPI</a></li>
+      <li class="sub"><a href="#tabla-fedatarios">5.2 Fedatarios y comercio exterior</a></li>
+      <li class="sub"><a href="#efectivo-nota">5.3 Restricción al efectivo y metales</a></li>
+      <li><a href="#siguientes">6. Próximos pasos</a></li>
+    </ul>
+  </nav>
+
+  <main>
+
+    <section id="contexto">
+      <div class="section-head"><span class="num">01</span><h2>Contexto y objetivo</h2></div>
+      <p>Las reglas de carácter general reformadas fortalecen el marco de prevención de lavado de dinero y financiamiento al terrorismo (PLD/FT) alrededor de cuatro ejes: un <b>enfoque basado en riesgo (EBR)</b> obligatorio para clasificar clientes y calibrar la debida diligencia; <b>conocimiento reforzado del cliente y del beneficiario controlador</b>; nuevas <b>obligaciones para proveedores de servicios de activos virtuales</b> (Art. 34 Ter, remitiendo al Art. 17, fracción XII, apartados C y D de la Ley); y un <b>Capítulo X</b> que exige que toda esa gestión de riesgo quede documentada y sea auditable en un Manual de Políticas Internas.</p>
+      <p>Este documento responde a esa exigencia con tres entregables de diseño, para tu revisión antes de construir nada:</p>
+      <ul>
+        <li><b>Un plan de acción</b> para una herramienta digital que conserve expedientes, construya el perfil transaccional de cada cliente, se alimente de una metodología de riesgo, la ejecute, genere alertas de riesgo alto / PEP / listas, y vigile el uso de efectivo y metales preciosos.</li>
+        <li><b>Una metodología de gestión de riesgos</b> propia, con factores, indicadores ponderados y mitigantes — el insumo que el sistema ejecuta.</li>
+        <li><b>La estructura del Manual de Políticas Internas</b>, mapeada punto por punto contra las catorce fracciones del Art. 37 Bis.</li>
+      </ul>
+    </section>
+
+    <section id="sistema">
+      <div class="section-head"><span class="num">02</span><h2>El sistema digital</h2></div>
+      <p>El vehículo técnico (hoja de cálculo estructurada, low-code o desarrollo a medida) es una decisión posterior — se propone en la sección 2.2. Primero se fija <b>qué</b> debe hacer el sistema, como seis módulos interconectados: el expediente alimenta el perfil transaccional, el perfil y la metodología alimentan el motor de riesgo, y el motor de riesgo dispara las alertas.</p>
+
+      <h3 id="modulos">2.1 Seis módulos</h3>
+
+      <div class="module">
+        <div class="module-head"><h4>Módulo 1 — Expedientes de clientes</h4><span class="module-num">EXPEDIENTE ÚNICO</span></div>
+        <p>Repositorio central por cliente o usuaria (persona física, moral o fideicomiso) con control de vigencia documental.</p>
+        <ul>
+          <li>Identificación oficial, RFC, CURP, comprobante de domicilio y, en personas morales, acta constitutiva y poderes.</li>
+          <li>Identificación y verificación del <b>beneficiario controlador</b>: cadena de propiedad o control, porcentaje de participación, personas que ejercen control por otros medios.</li>
+          <li>Documentos digitalizados con alerta automática de expedientes incompletos o vencidos.</li>
+          <li>Bitácora de altas, bajas y actualizaciones de datos, con usuario y fecha.</li>
+          <li>Campo de grado de riesgo vigente y fecha de próxima revisión (alimentado por el Módulo 4).</li>
+        </ul>
+        <div class="fuente">Sustenta Art. 37 Bis — fracc. I (identificación y conocimiento) y VII (conservación).</div>
+      </div>
+
+      <div class="module">
+        <div class="module-head"><h4>Módulo 2 — Base de operaciones y perfil transaccional</h4><span class="module-num">DESVIACIÓN DE PERFIL</span></div>
+        <p>Registro histórico de operaciones por cliente y construcción de un perfil transaccional esperado contra el cual se comparan las operaciones reales.</p>
+        <ul>
+          <li>Captura de cada operación: fecha, monto, moneda, tipo de acto, medio de pago, contraparte.</li>
+          <li>Perfil esperado definido al alta (rango de monto, frecuencia, tipo de operación habitual) y actualizado en cada revisión periódica.</li>
+          <li>Motor de comparación operación-vs-perfil que marca desviaciones (monto atípico, frecuencia inusual, contraparte nueva de alto riesgo) para revisión manual.</li>
+          <li>Acumulación de operaciones por cliente para efectos de los umbrales de aviso (alimenta al Módulo 8-bis / fracc. VIII).</li>
+        </ul>
+        <div class="fuente">Sustenta Art. 37 Bis — fracc. V (desviación de perfil) y VIII (acumulación de montos).</div>
+      </div>
+
+      <div class="module">
+        <div class="module-head"><h4>Módulo 3 — Carga de la metodología de riesgo</h4><span class="module-num">PARAMETRIZACIÓN</span></div>
+        <p>Panel de administración donde vive la metodología descrita en la sección 3 — no está escrita en el código, es un conjunto de parámetros editables.</p>
+        <ul>
+          <li>Catálogo de factores, indicadores, pesos y bandas de calificación (ver sección 3).</li>
+          <li>Versionamiento: cada cambio de metodología queda fechado y requiere aprobación del Representante Encargado de Cumplimiento.</li>
+          <li>Separación clara entre "quién puede editar la metodología" y "quién opera el sistema día a día".</li>
+        </ul>
+        <div class="fuente">Sustenta Art. 37 y Art. 37 Bis — diseño de la metodología (Cap. II Quáter) y fracc. II.</div>
+      </div>
+
+      <div class="module">
+        <div class="module-head"><h4>Módulo 4 — Motor de ejecución de la metodología</h4><span class="module-num">SCORING AUTOMÁTICO</span></div>
+        <p>Aplica la metodología cargada en el Módulo 3 a cada expediente y calcula el grado de riesgo.</p>
+        <ul>
+          <li>Recalificación automática programada (según la periodicidad de la sección 3.3) y recalificación disparada por eventos (dato nuevo, operación atípica, coincidencia en lista, PEP detectado).</li>
+          <li>Bitácora histórica de calificaciones por cliente — nunca se sobrescribe la calificación anterior, se versiona.</li>
+          <li>Salida: grado de riesgo (Bajo / Medio / Alto) + el detalle de qué factor lo empujó ahí, para justificar la decisión ante auditoría.</li>
+        </ul>
+        <div class="fuente">Sustenta Art. 37 Bis — fracc. II (clasificación) y III (debida diligencia según grado de riesgo).</div>
+      </div>
+
+      <div class="module">
+        <div class="module-head"><h4>Módulo 5 — Alertas: riesgo alto, PEP y listas</h4><span class="module-num">BANDEJA DE ALERTAS</span></div>
+        <p>Convierte las salidas del Módulo 4 y las coincidencias de listas en una bandeja de trabajo con flujo de resolución.</p>
+        <ul>
+          <li>Depuración periódica de todo el padrón de clientes contra listas de personas bloqueadas / de interés emitidas por autoridades nacionales y organismos internacionales, con coincidencia aproximada de nombres (tolerante a variaciones y homónimos).</li>
+          <li>Identificación y marcado de Personas Políticamente Expuestas (nacionales, extranjeras y de organismos internacionales), con ruta de aprobación por alta dirección para iniciar o continuar la relación y seguimiento reforzado permanente.</li>
+          <li>Flujo por alerta: <span class="mono">pendiente → en revisión → desestimada (con justificación documentada) → escalada → aviso generado</span>.</li>
+          <li>Ninguna alerta se cierra sin una nota de quién la resolvió, cuándo y por qué.</li>
+        </ul>
+        <div class="fuente">Sustenta Art. 37 Bis — fracc. IV (PEP), IX (listas) y VI (presentación de avisos).</div>
+      </div>
+
+      <div class="module">
+        <div class="module-head"><h4>Módulo 6 — Monitoreo de efectivo y metales preciosos</h4><span class="module-num">UMBRALES Y FRACCIONAMIENTO</span></div>
+        <p>Registro especializado para las operaciones con mayor exposición a estructuración (smurfing).</p>
+        <ul>
+          <li>Captura diferenciada de operaciones en efectivo (moneda nacional y extranjera) y con metales preciosos, piedras preciosas, joyas y relojes — fracción VI del Art. 17 —, separada del resto de operaciones.</li>
+          <li>Comparación automática contra <b>dos</b> topes independientes: identificación/Aviso de la fracción VI (805 / 1,605 UMA — sección 5.1) y el límite de pago en efectivo del Art. 32 (3,210 UMA para joyería, metales y piedras preciosas — sección 5.3), que bloquea la operación en vez de solo generar Aviso.</li>
+          <li>Acumulación mensual por cliente para detectar fraccionamiento de operaciones bajo el umbral.</li>
+          <li>Generación del reporte-fuente para el Aviso ante la UIF cuando se supera el umbral, y bitácora de operaciones rechazadas por exceder el límite de efectivo permitido.</li>
+        </ul>
+        <div class="fuente">Sustenta Art. 37 Bis — fracc. VI y VIII. Umbrales: secciones 5.1 (identificación/Aviso) y 5.3 (restricción al efectivo, Art. 32).</div>
+      </div>
+
+      <div class="callout">
+        <span class="callout-title">Salidas comunes a los seis módulos</span>
+        <p>Un tablero de control por nivel de riesgo, un log de auditoría inmutable de cada acción (quién, qué, cuándo), y exportación de la información necesaria para armar Avisos e Informes en los formatos y plazos que marca la Ley.</p>
+      </div>
+
+      <h3 id="fases">2.2 Fases de construcción</h3>
+      <p>El Art. 37 da <b>90 días naturales</b> desde el alta y registro para contar con el Manual de Políticas Internas. El sistema se construye en fases para no bloquear ese plazo con una solución sobre-diseñada: primero se fija la metodología (sin ella, ningún sistema tiene qué ejecutar), luego un MVP operable de inmediato, y después se automatiza.</p>
+      <div class="phases">
+        <div class="phase">
+          <div class="when">FASE 0<br>0–30 días</div>
+          <div><h4>Metodología y catálogo de datos</h4><p>Cerrar la metodología de riesgo (sección 3) y el catálogo exacto de Actividades Vulnerables que realiza la empresa. Es el prerrequisito de todo lo demás — sin esto, el Módulo 3 no tiene qué cargar.</p></div>
+        </div>
+        <div class="phase">
+          <div class="when">FASE 1 · MVP<br>30–90 días</div>
+          <div><h4>Hoja de cálculo estructurada</h4><p>Expedientes, perfil transaccional y motor de scoring en una hoja de cálculo con macros o scripts, y carga manual de listas. Cumple el plazo legal del Art. 37 a bajo costo y sirve de banco de pruebas de la metodología antes de invertir en software.</p></div>
+        </div>
+        <div class="phase">
+          <div class="when">FASE 2<br>90–180 días</div>
+          <div><h4>Migración a software</h4><p>Plataforma low-code o desarrollo a medida: recordatorios automáticos de vencimiento documental, alertas en tiempo real y control de acceso por rol (operador vs. Representante Encargado de Cumplimiento).</p></div>
+        </div>
+        <div class="phase">
+          <div class="when">FASE 3<br>180+ días</div>
+          <div><h4>Integración externa</h4><p>Conexión con fuentes externas: actualización automática de listas, validación de RFC/CURP, y generación del Aviso en el formato que exige la autoridad.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="metodologia">
+      <div class="section-head"><span class="num">03</span><h2>Metodología de gestión de riesgos</h2></div>
+      <p>Se propone una metodología de cuatro factores — el estándar de enfoque basado en riesgo — cada uno con indicadores medibles, un peso relativo y mitigantes específicos. Esta metodología es exactamente lo que vive en el Módulo 3 y ejecuta el Módulo 4.</p>
+
+      <h3 id="factores">3.1 Factores de riesgo</h3>
+
+      <div class="factor-card">
+        <div class="factor-top"><h4>A. Riesgo por Cliente o Usuaria</h4><span class="factor-weight">peso 30%</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:30%"></div></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Indicador</th><th>1 (mínimo)</th><th>3 (intermedio)</th><th>5 (máximo)</th></tr></thead>
+            <tbody>
+              <tr><td class="k">Tipo de persona</td><td>Física, actividad simple</td><td>Moral con estructura ordinaria</td><td>Moral compleja, fideicomiso o estructura multinivel</td></tr>
+              <tr><td class="k">Antigüedad de la relación</td><td>&gt; 3 años, historial consistente</td><td>1–3 años</td><td>Relación nueva (&lt; 1 año) o sin historial verificable</td></tr>
+              <tr><td class="k">Giro o actividad económica</td><td>Bajo uso de efectivo, sector regulado</td><td>Uso moderado de efectivo</td><td>Sector intensivo en efectivo o de alta opacidad (activos virtuales, joyería, arte)</td></tr>
+              <tr><td class="k">Cooperación en la KYC</td><td>Documentación completa y consistente</td><td>Documentación incompleta subsanable</td><td>Reticencia, inconsistencias o negativa a identificar al beneficiario controlador</td></tr>
+              <tr><td class="k">Condición PEP</td><td colspan="3">Presencia de Persona Políticamente Expuesta → <b>clasificación automática de Alto riesgo</b>, independiente del puntaje de los demás indicadores.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="factor-card">
+        <div class="factor-top"><h4>B. Riesgo por Producto, Servicio o Actividad Vulnerable</h4><span class="factor-weight">peso 25%</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:25%"></div></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Indicador</th><th>1 (mínimo)</th><th>3 (intermedio)</th><th>5 (máximo)</th></tr></thead>
+            <tbody>
+              <tr><td class="k">Complejidad de la actividad vulnerable</td><td>Operación estandarizada, trazable</td><td>Complejidad media</td><td>Alta complejidad o posibilidad de anonimato (activos virtuales, blindaje, casinos)</td></tr>
+              <tr><td class="k">Uso de efectivo</td><td>Nulo o marginal</td><td>Moderado</td><td>Intensivo o preferente sobre otros medios de pago</td></tr>
+              <tr><td class="k">Uso de metales preciosos</td><td>No aplica</td><td>Ocasional</td><td>Recurrente o en montos elevados</td></tr>
+              <tr><td class="k">Transparencia de la operación</td><td>Contraparte y propósito claros</td><td>Propósito parcialmente justificado</td><td>Estructuras interpuestas o terceros no identificados</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="factor-card">
+        <div class="factor-top"><h4>C. Riesgo por Canal de Distribución</h4><span class="factor-weight">peso 15%</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:15%"></div></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Indicador</th><th>1 (mínimo)</th><th>3 (intermedio)</th><th>5 (máximo)</th></tr></thead>
+            <tbody>
+              <tr><td class="k">Modalidad de contacto</td><td>Presencial, con entrevista directa</td><td>No presencial con verificación digital reforzada</td><td>No presencial sin verificación reforzada</td></tr>
+              <tr><td class="k">Intermediación</td><td>Trato directo con el cliente</td><td>A través de representante identificado</td><td>A través de gestor o tercero no plenamente identificado</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="factor-card">
+        <div class="factor-top"><h4>D. Riesgo Geográfico</h4><span class="factor-weight">peso 30%</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:30%"></div></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Indicador</th><th>1 (mínimo)</th><th>3 (intermedio)</th><th>5 (máximo)</th></tr></thead>
+            <tbody>
+              <tr><td class="k">Zona de domicilio u operación</td><td>Baja incidencia delictiva</td><td>Incidencia media</td><td>Zona de alta incidencia de delitos precursores o fronteriza de alto riesgo</td></tr>
+              <tr><td class="k">Jurisdicción vinculada</td><td>Sin vínculo con jurisdicciones señaladas</td><td>Vínculo indirecto</td><td>Jurisdicción en listas de países no cooperantes o de alto riesgo (GAFI y equivalentes)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <h3 id="calificacion">3.2 Calificación y bandas de riesgo</h3>
+      <p>Cada indicador se califica de 1 a 5; el promedio del factor se pondera por su peso y los cuatro factores se suman en un puntaje único de 0 a 100.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Banda</th><th>Puntaje</th><th>Régimen de debida diligencia</th></tr></thead>
+          <tbody>
+            <tr><td><span class="pill low">Bajo</span></td><td class="num-cell">20 – 45</td><td>Debida diligencia simplificada; validación de identidad e integración estándar del expediente.</td></tr>
+            <tr><td><span class="pill med">Medio</span></td><td class="num-cell">46 – 70</td><td>Debida diligencia estándar, con verificación adicional del origen de los recursos.</td></tr>
+            <tr><td><span class="pill high">Alto</span></td><td class="num-cell">71 – 100</td><td>Debida diligencia reforzada, aprobación de un nivel jerárquico superior y monitoreo continuo.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout warn">
+        <span class="callout-title">Overrides automáticos a riesgo Alto</span>
+        <p>Independientemente del puntaje ponderado, el Módulo 4 fuerza la clasificación de Alto riesgo cuando: el cliente es una Persona Políticamente Expuesta; hay coincidencia con una lista de personas bloqueadas o de interés; la operación involucra efectivo o metales preciosos por encima del umbral parametrizado; o el cliente opera desde una jurisdicción de alto riesgo. Estos disparadores nunca se "promedian" con indicadores de bajo riesgo.</p>
+      </div>
+
+      <h3 id="mitigantes">3.3 Mitigantes y periodicidad de revisión</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Riesgo identificado</th><th>Mitigante</th></tr></thead>
+          <tbody>
+            <tr><td class="k">Cliente nuevo o estructura compleja</td><td>Debida diligencia reforzada: verificación redundante de identidad, sustento documental del origen de recursos, aprobación expresa antes de iniciar la relación.</td></tr>
+            <tr><td class="k">PEP</td><td>Aprobación de alta dirección para iniciar o continuar la relación, determinación del origen de fondos y monitoreo reforzado permanente, no solo al alta.</td></tr>
+            <tr><td class="k">Uso intensivo de efectivo o metales preciosos</td><td>Límites internos de operación, doble validación de la operación, monitoreo de acumulación mensual y aviso inmediato al superar el umbral.</td></tr>
+            <tr><td class="k">Riesgo geográfico alto</td><td>Diligencia adicional sobre el origen de fondos, mayor frecuencia de monitoreo, y restricción de determinados productos o servicios.</td></tr>
+            <tr><td class="k">Canal no presencial</td><td>Autenticación reforzada (biometría o videollamada) y validación cruzada de los documentos recibidos.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Grado de riesgo</th><th>Periodicidad de revisión</th></tr></thead>
+          <tbody>
+            <tr><td><span class="pill low">Bajo</span></td><td>Cada 3 años, o antes si el monitoreo continuo detecta una desviación de perfil.</td></tr>
+            <tr><td><span class="pill med">Medio</span></td><td>Cada 2 años, o antes si el monitoreo continuo detecta una desviación de perfil.</td></tr>
+            <tr><td><span class="pill high">Alto / PEP</span></td><td>Anual, y de inmediato ante cualquier cambio relevante en los datos del cliente o en su comportamiento transaccional.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="manual">
+      <div class="section-head"><span class="num">04</span><h2>Manual de Políticas Internas</h2></div>
+      <p>El Manual es el documento que la autoridad puede pedir en cualquier momento; el sistema es la evidencia de que lo que dice el Manual efectivamente se ejecuta. Por eso cada capítulo del índice propuesto se ancla a una fracción del Art. 37 Bis y, cuando aplica, al módulo del sistema que la sustenta.</p>
+
+      <h3 id="art37">4.1 Requisitos generales del Art. 37</h3>
+      <div class="callout">
+        <span class="callout-title">Checklist de forma, antes del contenido</span>
+        <p>· El Manual debe estar listo a más tardar a los <b>90 días naturales</b> del alta y registro (Art. 4).<br>
+        · Debe incluir el <b>diseño completo de la metodología de riesgo</b> (Capítulo II Quáter), no solo una referencia a ella.<br>
+        · Debe incluir el <b>procedimiento y criterios para abrir, limitar o terminar</b> relaciones comerciales, y ese procedimiento debe ser congruente con la metodología — no puede haber un criterio de terminación que contradiga las bandas de riesgo definidas en la sección 3.<br>
+        · Debe estar <b>disponible para la UIF o el SAT</b> cuando lo requieran — el sistema debe poder exportarlo, no solo almacenarlo.</p>
+      </div>
+
+      <h3 id="matriz">4.2 Matriz de cumplimiento — Art. 37 Bis, fracciones I–XIV</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Fracc.</th><th>Requisito del Art. 37 Bis</th><th>Capítulo propuesto del Manual</th><th>Módulo del sistema</th></tr></thead>
+          <tbody>
+            <tr><td class="k">I</td><td>Criterios de identificación y conocimiento de Clientes o Usuarias</td><td>Cap. 2 — Identificación y conocimiento del cliente</td><td>Módulo 1</td></tr>
+            <tr><td class="k">II</td><td>Mecanismos de clasificación de riesgo</td><td>Cap. 3 — Metodología de gestión de riesgos</td><td>Módulos 3 y 4</td></tr>
+            <tr><td class="k">III</td><td>Medidas de debida diligencia según el grado de riesgo</td><td>Cap. 4 — Matriz de debida diligencia (simplificada / estándar / reforzada)</td><td>Módulo 4</td></tr>
+            <tr><td class="k">IV</td><td>Identificación y seguimiento reforzado de PEP</td><td>Cap. 5 — Personas Políticamente Expuestas</td><td>Módulo 5</td></tr>
+            <tr><td class="k">V</td><td>Detección de operaciones que se apartan del perfil transaccional</td><td>Cap. 6 — Monitoreo de perfil transaccional</td><td>Módulo 2</td></tr>
+            <tr><td class="k">VI</td><td>Presentación de Avisos e Informes en tiempo y forma</td><td>Cap. 7 — Avisos e informes a la UIF</td><td>Módulos 5 y 6</td></tr>
+            <tr><td class="k">VII</td><td>Conservación de información y documentación</td><td>Cap. 8 — Conservación documental</td><td>Módulo 1</td></tr>
+            <tr><td class="k">VIII</td><td>Seguimiento y acumulación de operaciones por suma acumulada</td><td>Cap. 9 — Acumulación de operaciones y umbrales</td><td>Módulos 2 y 6</td></tr>
+            <tr><td class="k">IX</td><td>Identificación de personas en listas nacionales e internacionales</td><td>Cap. 10 — Listas de personas de interés</td><td>Módulo 5</td></tr>
+            <tr><td class="k">X</td><td>Funciones y responsabilidades del Representante Encargado de Cumplimiento</td><td>Cap. 11 — Gobernanza del cumplimiento</td><td>Gobernanza (transversal)</td></tr>
+            <tr><td class="k">XI</td><td>Programas de capacitación</td><td>Cap. 12 — Capacitación y difusión</td><td>Calendario de capacitación</td></tr>
+            <tr><td class="k">XII</td><td>Control interno, supervisión y auditoría</td><td>Cap. 13 — Auditoría y control interno</td><td>Bitácora de auditoría (transversal)</td></tr>
+            <tr><td class="k">XIII</td><td>Confidencialidad de la información</td><td>Cap. 14 — Seguridad y confidencialidad de la información</td><td>Control de accesos (transversal)</td></tr>
+            <tr><td class="k">XIV</td><td>Procedimiento de actualización del propio Manual</td><td>Cap. 15 — Gobierno documental y actualización</td><td>Módulo 3 (versionamiento)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 id="complementarias">4.3 Disposiciones complementarias a evaluar</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Artículo</th><th>Aplica si…</th><th>Implicación para el Manual</th></tr></thead>
+          <tbody>
+            <tr><td class="k">37 Bis 1</td><td>La empresa forma parte de un Grupo Empresarial</td><td>Debe existir una política centralizada de cumplimiento aplicable a todas las filiales y sucursales de propiedad mayoritaria, incluidas las extranjeras, que permita compartir información para mitigar riesgos sin dejar de garantizar el cumplimiento individual de cada filial.</td></tr>
+            <tr><td class="k">37 Bis 2</td><td>Existen actos u operaciones que la empresa decide no realizar</td><td>Puede eximirse de establecer políticas para esos supuestos, siempre que quede expresamente así en el Manual; la exención se pierde en cuanto se decida realizar esos actos, y las políticas deben incorporarse antes de la primera operación.</td></tr>
+            <tr><td class="k">37 Bis 3</td><td>El SAT, en supervisión, ordena modificar el Manual</td><td>El Manual debe tener un procedimiento (Cap. 15) que permita incorporar esas modificaciones ordenadas con trazabilidad de quién las solicitó y cuándo se atendieron.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="umbrales">
+      <div class="section-head"><span class="num">05</span><h2>Umbrales normativos (Art. 17 LFPIORPI)</h2></div>
+      <p>Estos son los montos oficiales que el Módulo 3 debe cargar como parámetros y que el Módulo 4 aplica para decidir cuándo se identifica a un cliente y cuándo se presenta Aviso. Fuente: <a href="https://sppld.sat.gob.mx/pld/interiores/umbrales.html" target="_blank" rel="noopener">Portal de Prevención de Lavado de Dinero, SAT</a>, actualizado tras la reforma a la LFPIORPI publicada en el DOF el 16/07/2025, que sustituyó la referencia de salario mínimo por Unidad de Medida y Actualización (UMA). El valor diario de la UMA para 2026 es <b>$117.31 MXN</b>, vigente desde el 1 de febrero de 2026 — este valor se actualiza cada febrero y el Módulo 3 debe traer un recordatorio para revisarlo.</p>
+      <p><b>Cómo leer la tabla:</b> "Siempre" significa que la obligación aplica por la sola realización de la actividad, sin importar el monto. Cuando hay una cifra en UMA, la obligación nace solo si el acto u operación la supera.</p>
+
+      <h3 id="tabla-umbrales">5.1 Actividades vulnerables — Art. 17, fracciones I a XVI</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Fracc.</th><th>Actividad</th><th>Identificación (UMA)</th><th>Identificación (M.N.)</th><th>Aviso (UMA)</th><th>Aviso (M.N.)</th></tr></thead>
+          <tbody>
+            <tr><td class="k">I</td><td>Juegos con apuesta, concursos y sorteos</td><td class="num-cell">325</td><td class="num-cell">$38,125.75</td><td class="num-cell">645</td><td class="num-cell">$75,664.95</td></tr>
+            <tr><td class="k">II</td><td>Tarjetas de crédito o de servicios</td><td class="num-cell">805</td><td class="num-cell">$94,434.55</td><td class="num-cell">1,285</td><td class="num-cell">$150,743.35</td></tr>
+            <tr><td class="k">II</td><td>Tarjetas prepagadas</td><td class="num-cell">645</td><td class="num-cell">$75,664.95</td><td class="num-cell">645</td><td class="num-cell">$75,664.95</td></tr>
+            <tr><td class="k">II</td><td>Vales, cupones, monederos electrónicos o certificados</td><td class="num-cell">645</td><td class="num-cell">$75,664.95</td><td class="num-cell">645</td><td class="num-cell">$75,664.95</td></tr>
+            <tr><td class="k">III</td><td>Cheques de viajero</td><td class="num-cell">Siempre</td><td class="num-cell">Siempre</td><td class="num-cell">645</td><td class="num-cell">$75,664.95</td></tr>
+            <tr><td class="k">IV</td><td>Préstamos o créditos, con o sin garantía</td><td class="num-cell">Siempre</td><td class="num-cell">Siempre</td><td class="num-cell">1,605</td><td class="num-cell">$188,282.55</td></tr>
+            <tr><td class="k">V</td><td>Comercialización de bienes inmuebles (construcción, desarrollo, intermediación, compraventa)</td><td class="num-cell">Siempre</td><td class="num-cell">Siempre</td><td class="num-cell">8,025</td><td class="num-cell">$941,412.75</td></tr>
+            <tr><td class="k">V Bis</td><td>Desarrollo inmobiliario</td><td class="num-cell">Siempre</td><td class="num-cell">Siempre</td><td class="num-cell">8,025</td><td class="num-cell">$941,412.75</td></tr>
+            <tr><td class="k">VI</td><td>Comercialización de piedras y metales preciosos, joyas y relojes</td><td class="num-cell">805</td><td class="num-cell">$94,434.55</td><td class="num-cell">1,605</td><td class="num-cell">$188,282.55</td></tr>
+            <tr><td class="k">VII</td><td>Subasta y comercialización de obras de arte</td><td class="num-cell">2,410</td><td class="num-cell">$282,717.10</td><td class="num-cell">4,815</td><td class="num-cell">$564,847.65</td></tr>
+            <tr><td class="k">VIII</td><td>Distribución y comercialización de vehículos (terrestres, marítimos, aéreos)</td><td class="num-cell">3,210</td><td class="num-cell">$376,565.10</td><td class="num-cell">6,420</td><td class="num-cell">$753,130.20</td></tr>
+            <tr><td class="k">IX</td><td>Servicios de blindaje (vehículos y bienes inmuebles)</td><td class="num-cell">2,410</td><td class="num-cell">$282,717.10</td><td class="num-cell">4,815</td><td class="num-cell">$564,847.65</td></tr>
+            <tr><td class="k">X</td><td>Traslado y custodia de dinero o valores</td><td class="num-cell">Siempre</td><td class="num-cell">Siempre</td><td class="num-cell">3,210</td><td class="num-cell">$376,565.10</td></tr>
+            <tr><td class="k">XIII</td><td>Recepción de donativos por organizaciones sin fines de lucro</td><td class="num-cell">1,605</td><td class="num-cell">$188,282.55</td><td class="num-cell">3,210</td><td class="num-cell">$376,565.10</td></tr>
+            <tr><td class="k">XV</td><td>Derechos personales de uso y goce de bienes inmuebles</td><td class="num-cell">1,605</td><td class="num-cell">$188,282.55</td><td class="num-cell">3,210</td><td class="num-cell">$376,565.10</td></tr>
+            <tr><td class="k">XVI</td><td>Operaciones con Activos Virtuales</td><td class="num-cell">Siempre</td><td class="num-cell">Siempre</td><td class="num-cell">210</td><td class="num-cell">$24,635.10</td></tr>
+            <tr><td class="k">XVI</td><td>Operaciones con Activos Virtuales — contraprestación</td><td class="num-cell">Siempre</td><td class="num-cell">Siempre</td><td class="num-cell">4</td><td class="num-cell">$469.24</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout warn">
+        <span class="callout-title">Lecturas especiales</span>
+        <p>· <b>Fracc. III</b> (cheques de viajero): será objeto de Aviso con independencia de la forma de pago utilizada.<br>
+        · <b>Fracc. VIII</b> (vehículos): se considera Vulnerable solo si la actividad se realiza de forma habitual o profesional.<br>
+        · <b>Fracc. X</b> (traslado y custodia): si no es posible determinar el monto trasladado o custodiado, el Aviso se presenta siempre.<br>
+        · <b>Fracc. XVI</b> (activos virtuales): también será objeto de Aviso cuando se genere una contraprestación de 4 UMA — esta es la obligación directamente ligada a los proveedores de servicios de activos virtuales de la reforma.</p>
+      </div>
+
+      <h3 id="tabla-fedatarios">5.2 Servicios profesionales, fe pública y comercio exterior</h3>
+      <p>Estas actividades (Art. 17, fracciones XI y XII) identifican <b>siempre</b> al cliente en la gran mayoría de los supuestos; el Aviso solo tiene umbral numérico en un grupo acotado de incisos. Se listan los que sí tienen cifra — el resto son "Siempre" en ambas columnas.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Actividad</th><th>Identificación</th><th>Aviso (UMA)</th><th>Aviso (M.N.)</th></tr></thead>
+          <tbody>
+            <tr><td class="k">Notarios — transmisión o constitución de derechos reales sobre inmuebles</td><td class="num-cell">Siempre</td><td class="num-cell">8,000</td><td class="num-cell">$938,480.00</td></tr>
+            <tr><td class="k">Notarios — constitución o modificación de fideicomisos traslativos de dominio o garantía</td><td class="num-cell">Siempre</td><td class="num-cell">4,000</td><td class="num-cell">$469,240.00</td></tr>
+            <tr><td class="k">Corredores públicos — avalúos sobre bienes</td><td class="num-cell">8,025</td><td class="num-cell">8,025</td><td class="num-cell">$941,412.75</td></tr>
+            <tr><td class="k">Agentes aduanales — joyas, relojes, metales y piedras preciosas</td><td class="num-cell">485 (valor individual)</td><td class="num-cell">485</td><td class="num-cell">$56,895.35</td></tr>
+            <tr><td class="k">Agentes aduanales — obras de arte</td><td class="num-cell">4,815</td><td class="num-cell">4,815</td><td class="num-cell">$564,847.65</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:.88rem">El resto de los incisos de estas tres actividades (poderes irrevocables, constitución de personas morales, mutuos y créditos, manejo de cuentas, vehículos, máquinas de juego, insumos para tarjetas, blindaje balístico) exigen identificación y Aviso <b>siempre</b>, sin umbral — deben cargarse en el Módulo 3 como reglas binarias, no como comparaciones numéricas.</p>
+
+      <h3 id="efectivo-nota">5.3 Restricción al uso de efectivo y metales (Art. 32)</h3>
+      <p>Esta es una obligación distinta a la de identificación/Aviso: el Art. 32 de la LFPIORPI <b>prohíbe liquidar o aceptar el pago</b> de ciertos actos con billetes, monedas (en pesos o en cualquier divisa) o metales preciosos por encima de estos límites — no es un umbral que dispare un trámite, es un tope que no puede rebasarse en efectivo. Es el control que el Módulo 6 debe aplicar como bloqueo, no solo como alerta.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Fracc.</th><th>Acto u operación</th><th>Límite (UMA)</th><th>Límite (M.N.)</th></tr></thead>
+          <tbody>
+            <tr><td class="k">I</td><td>Compraventa de inmuebles</td><td class="num-cell">8,025</td><td class="num-cell">$941,412.75</td></tr>
+            <tr><td class="k">II</td><td>Compraventa de vehículos nuevos o usados (aéreos, marítimos o terrestres)</td><td class="num-cell">3,210</td><td class="num-cell">$376,565.10</td></tr>
+            <tr><td class="k">III</td><td>Compraventa de relojes, joyería, metales preciosos y piedras preciosas (por pieza o por lote) y obras de arte</td><td class="num-cell">3,210</td><td class="num-cell">$376,565.10</td></tr>
+            <tr><td class="k">IV</td><td>Boletos de juegos con apuesta, concursos o sorteos, y pago de premios de los mismos</td><td class="num-cell">3,210</td><td class="num-cell">$376,565.10</td></tr>
+            <tr><td class="k">V</td><td>Servicios de blindaje para vehículos e inmuebles</td><td class="num-cell">3,210</td><td class="num-cell">$376,565.10</td></tr>
+            <tr><td class="k">VI</td><td>Compraventa de acciones o partes sociales</td><td class="num-cell">3,210</td><td class="num-cell">$376,565.10</td></tr>
+            <tr><td class="k">VII</td><td>Arrendamiento de inmuebles y vehículos</td><td class="num-cell">3,210</td><td class="num-cell">$376,565.10</td></tr>
+            <tr><td class="k">VIII</td><td>Consignación de pago relacionada con las operaciones de las fracciones I a la VII</td><td class="num-cell">3,210</td><td class="num-cell">$376,565.10</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout warn">
+        <span class="callout-title">Cómo lo aplica el Módulo 6</span>
+        <p>Para cada operación en efectivo o metales preciosos, el sistema compara el monto contra <b>dos</b> topes distintos y separados: el umbral de identificación/Aviso de la fracción VI (sección 5.1 — 805 / 1,605 UMA) y el límite de pago en efectivo del Art. 32 fracción III (3,210 UMA para joyería, metales, piedras preciosas y obras de arte). Superar el primero genera identificación o Aviso; superar el segundo significa que <b>la operación no puede liquidarse en efectivo</b> y debe rechazarse o exigirse un medio de pago distinto — son consecuencias diferentes y el Módulo 6 debe distinguirlas, no promediarlas.</p>
+      </div>
+    </section>
+
+    <section id="siguientes">
+      <div class="section-head"><span class="num">06</span><h2>Próximos pasos</h2></div>
+      <p>Antes de empezar a construir, conviene cerrar cinco decisiones — todas alimentan directamente el Módulo 3 y el índice del Manual:</p>
+      <ol class="steps-list">
+        <li><span class="n">1</span> Confirmar cuáles fracciones del Art. 17 y del Art. 32 aplican a la empresa (tablas de la sección 5) para que el Módulo 3 solo cargue los umbrales y límites relevantes.</li>
+        <li><span class="n">2</span> Elegir el vehículo técnico de la Fase 1: hoja de cálculo estructurada, plataforma low-code, o desarrollo a medida.</li>
+        <li><span class="n">3</span> Confirmar si la empresa forma parte de un Grupo Empresarial, para activar o no el Art. 37 Bis 1.</li>
+        <li><span class="n">4</span> Validar o ajustar los pesos y bandas de la metodología de riesgo propuesta en la sección 3 — son un punto de partida razonable, no una obligación normativa fija.</li>
+        <li><span class="n">5</span> Designar al Representante Encargado de Cumplimiento y su rol específico en el flujo de aprobación de alertas y de relaciones con PEP.</li>
+      </ol>
+      <p>Con esas cinco decisiones cerradas, el siguiente paso es construir la Fase 1: la hoja de cálculo o el software con los seis módulos, la metodología cargada como parámetros, y el índice del Manual ya redactado capítulo por capítulo conforme a la matriz de la sección 4.2.</p>
+    </section>
+
+    <footer class="doc-footer">
+      Documento de planeación — no constituye asesoría legal. Umbrales de identificación, Aviso y restricción al efectivo (secciones 5.1–5.3) tomados del Portal de Prevención de Lavado de Dinero del SAT; se recalculan cada febrero con el nuevo valor de la UMA.
+    </footer>
+
+  </main>
+</div>
+
+<script>
+  (function(){
+    var links = Array.prototype.slice.call(document.querySelectorAll('#toc-list a'));
+    var sections = links.map(function(a){
+      return document.getElementById(a.getAttribute('href').slice(1));
+    });
+    if(!('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(!entry.isIntersecting) return;
+        var id = entry.target.id;
+        links.forEach(function(a){
+          a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+        });
+      });
+    }, {rootMargin:'-15% 0px -70% 0px', threshold:0});
+    sections.forEach(function(s){ if(s) io.observe(s); });
+  })();
+</script>
