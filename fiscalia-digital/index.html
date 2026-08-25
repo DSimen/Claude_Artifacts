@@ -1,0 +1,1155 @@
+<title>Fiscalia Digital Transformation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Spectral:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+:root{
+  --paper:#F1F3EF; --surface:#FFFFFF; --surface-2:#F7F8F5; --sunk:#E8EBE5;
+  --ink:#14211F; --ink-2:#3D4B47; --ink-3:#6B7A74; --line:#D8DED6; --line-2:#C4CDC2;
+  --accent:#0F5C55; --accent-soft:#DCEAE6; --accent-ink:#0B4842;
+  --gold:#8C6E1C; --gold-soft:#F0E7CD;
+  --curso:#9A6B12; --curso-soft:#F6EBD4;
+  --bloq:#A6392F; --bloq-soft:#F7E2DE;
+  --hecho:#0F5C55; --hecho-soft:#DCEAE6;
+  --shadow:0 1px 2px rgba(20,33,31,.06), 0 8px 24px -16px rgba(20,33,31,.28);
+  --radius:10px;
+  --f-display:"Spectral", Georgia, "Times New Roman", serif;
+  --f-ui:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0E1413; --surface:#151E1C; --surface-2:#1A2422; --sunk:#101917;
+    --ink:#E4EBE7; --ink-2:#B3C0BA; --ink-3:#7E8E88; --line:#25332F; --line-2:#33443F;
+    --accent:#57C4B2; --accent-soft:#123330; --accent-ink:#8FDCCE;
+    --gold:#D9B45B; --gold-soft:#2C2617;
+    --curso:#DDA83F; --curso-soft:#2E2515;
+    --bloq:#E2796B; --bloq-soft:#331C19;
+    --hecho:#57C4B2; --hecho-soft:#123330;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 28px -18px rgba(0,0,0,.9);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0E1413; --surface:#151E1C; --surface-2:#1A2422; --sunk:#101917;
+  --ink:#E4EBE7; --ink-2:#B3C0BA; --ink-3:#7E8E88; --line:#25332F; --line-2:#33443F;
+  --accent:#57C4B2; --accent-soft:#123330; --accent-ink:#8FDCCE;
+  --gold:#D9B45B; --gold-soft:#2C2617;
+  --curso:#DDA83F; --curso-soft:#2E2515;
+  --bloq:#E2796B; --bloq-soft:#331C19;
+  --hecho:#57C4B2; --hecho-soft:#123330;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 28px -18px rgba(0,0,0,.9);
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--f-ui); font-size:15px; line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:4px}
+h1,h2,h3,h4{margin:0; text-wrap:balance; font-weight:600}
+p{margin:0}
+.mono{font-family:var(--f-mono); font-variant-numeric:tabular-nums}
+.eyebrow{font-family:var(--f-mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-3)}
+
+/* ---------- shell ---------- */
+.app{min-height:100vh; display:flex; flex-direction:column}
+.topbar{
+  position:sticky; top:0; z-index:40; background:color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter:blur(10px); border-bottom:1px solid var(--line);
+  display:flex; align-items:center; gap:18px; padding:12px 22px; flex-wrap:wrap;
+}
+.brand{display:flex; align-items:baseline; gap:12px; min-width:0}
+.brand .seal{
+  font-family:var(--f-mono); font-size:11px; font-weight:600; letter-spacing:.12em;
+  border:1px solid var(--line-2); color:var(--ink-3); padding:3px 7px; border-radius:4px;
+}
+.brand h1{font-family:var(--f-display); font-size:19px; letter-spacing:-.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.brand h1 em{font-style:italic; color:var(--accent)}
+.topbar .grow{flex:1}
+.meter{display:flex; align-items:center; gap:10px}
+.meter .bar{width:150px; height:6px; border-radius:99px; background:var(--sunk); overflow:hidden}
+.meter .bar i{display:block; height:100%; background:var(--accent); border-radius:99px; transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.meter .pct{font-family:var(--f-mono); font-size:13px; font-weight:600; font-variant-numeric:tabular-nums}
+.chip-save{
+  font-family:var(--f-mono); font-size:11px; letter-spacing:.04em; padding:4px 9px;
+  border-radius:99px; border:1px solid var(--line); color:var(--ink-3); white-space:nowrap;
+}
+.chip-save[data-s="saving"]{color:var(--curso); border-color:var(--curso); background:var(--curso-soft)}
+.chip-save[data-s="saved"]{color:var(--accent); border-color:var(--accent); background:var(--accent-soft)}
+.chip-save[data-s="local"]{color:var(--gold); border-color:var(--gold); background:var(--gold-soft)}
+.chip-save[data-s="error"]{color:var(--bloq); border-color:var(--bloq); background:var(--bloq-soft)}
+
+.btn{
+  border:1px solid var(--line-2); background:var(--surface); color:var(--ink);
+  padding:6px 12px; border-radius:7px; cursor:pointer; font-size:13.5px; font-weight:500;
+  display:inline-flex; align-items:center; gap:7px; transition:background .15s, border-color .15s, color .15s;
+}
+.btn:hover{background:var(--surface-2); border-color:var(--accent)}
+.btn.primary{background:var(--accent); border-color:var(--accent); color:#fff}
+:root[data-theme="dark"] .btn.primary, :root:not([data-theme="light"]) .btn.primary{color:#08211E}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]) .btn.primary{color:#fff}}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.ghost{border-color:transparent; background:transparent; color:var(--ink-3)}
+.btn.ghost:hover{color:var(--accent); background:var(--surface-2)}
+.btn.sm{padding:3px 9px; font-size:12.5px}
+
+.main{flex:1; display:grid; grid-template-columns:288px minmax(0,1fr); gap:0; align-items:start}
+.rail{
+  position:sticky; top:57px; height:calc(100vh - 57px); overflow-y:auto;
+  border-right:1px solid var(--line); padding:18px 14px 40px; background:var(--surface);
+  display:flex; flex-direction:column; gap:4px;
+}
+.rail .rail-label{padding:6px 8px 4px}
+.phase-btn{
+  width:100%; text-align:left; border:1px solid transparent; background:transparent;
+  border-radius:8px; padding:9px 10px; cursor:pointer; display:grid; gap:6px;
+  transition:background .15s, border-color .15s;
+}
+.phase-btn:hover{background:var(--surface-2)}
+.phase-btn[aria-current="true"]{background:var(--accent-soft); border-color:color-mix(in srgb, var(--accent) 45%, transparent)}
+.phase-btn .row{display:flex; align-items:center; gap:9px}
+.phase-btn .code{font-family:var(--f-mono); font-size:11px; font-weight:600; color:var(--ink-3); letter-spacing:.05em}
+.phase-btn[aria-current="true"] .code{color:var(--accent)}
+.phase-btn .name{font-size:13.5px; font-weight:500; line-height:1.3; flex:1}
+.phase-btn .count{font-family:var(--f-mono); font-size:11px; color:var(--ink-3); font-variant-numeric:tabular-nums}
+.mini{height:4px; border-radius:99px; background:var(--sunk); overflow:hidden}
+.mini i{display:block; height:100%; background:var(--accent); border-radius:99px; transition:width .45s}
+.rail .flag{width:6px; height:6px; border-radius:99px; background:var(--bloq); flex:none}
+
+.content{padding:26px 30px 90px; max-width:1080px}
+@media (max-width:940px){
+  .main{grid-template-columns:1fr}
+  .rail{position:static; height:auto; flex-direction:row; overflow-x:auto; border-right:0; border-bottom:1px solid var(--line); padding:12px}
+  .rail .rail-label{display:none}
+  .phase-btn{min-width:190px; flex:none}
+  .content{padding:20px 16px 80px}
+}
+
+/* ---------- phase head ---------- */
+.phase-head{display:grid; gap:14px; padding-bottom:20px; border-bottom:1px solid var(--line); margin-bottom:22px}
+.phase-head h2{font-family:var(--f-display); font-size:30px; line-height:1.15; letter-spacing:-.015em}
+.phase-head .obj{color:var(--ink-2); max-width:68ch; font-size:15px}
+.phase-head .obj b{color:var(--ink); font-weight:600}
+.statline{display:flex; gap:8px; flex-wrap:wrap; align-items:center}
+.stat{
+  display:inline-flex; align-items:center; gap:6px; font-family:var(--f-mono); font-size:11.5px;
+  border:1px solid var(--line); border-radius:99px; padding:3px 10px; color:var(--ink-2);
+}
+.stat .dot{width:7px; height:7px; border-radius:99px; background:var(--ink-3)}
+.stat.hecho .dot{background:var(--hecho)} .stat.curso .dot{background:var(--curso)}
+.stat.bloq .dot{background:var(--bloq)} .stat.pend .dot{background:var(--line-2)}
+
+/* ---------- toolbar ---------- */
+.toolbar{display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:18px}
+.search{
+  flex:1; min-width:180px; display:flex; align-items:center; gap:8px; background:var(--surface);
+  border:1px solid var(--line); border-radius:8px; padding:6px 10px;
+}
+.search input{border:0; background:transparent; width:100%; outline:none; font-size:14px}
+.search input::placeholder{color:var(--ink-3)}
+.filters{display:flex; gap:4px; background:var(--sunk); padding:3px; border-radius:8px; flex-wrap:wrap}
+.filters button{
+  border:0; background:transparent; padding:4px 10px; border-radius:6px; cursor:pointer;
+  font-size:12.5px; color:var(--ink-2); font-weight:500;
+}
+.filters button[aria-pressed="true"]{background:var(--surface); color:var(--ink); box-shadow:var(--shadow)}
+
+/* ---------- step card ---------- */
+.steps{display:grid; gap:14px}
+.card{
+  background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+  box-shadow:var(--shadow); overflow:hidden; position:relative;
+}
+.card::before{content:""; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--line-2)}
+.card[data-st="curso"]::before{background:var(--curso)}
+.card[data-st="hecho"]::before{background:var(--hecho)}
+.card[data-st="bloqueado"]::before{background:var(--bloq)}
+.card-head{display:flex; gap:12px; align-items:flex-start; padding:14px 16px 12px 19px}
+.card-head .id{font-family:var(--f-mono); font-size:12px; font-weight:600; color:var(--accent); padding-top:2px; letter-spacing:.02em}
+.card-head .ttl{flex:1; min-width:0}
+.card-head h3{font-size:15.5px; line-height:1.35; font-weight:600}
+.card-head .sub{font-size:12.5px; color:var(--ink-3); margin-top:2px}
+.pill{
+  font-family:var(--f-mono); font-size:10.5px; letter-spacing:.08em; text-transform:uppercase;
+  padding:3px 9px; border-radius:99px; border:1px solid var(--line-2); color:var(--ink-3); white-space:nowrap;
+}
+.pill[data-st="curso"]{color:var(--curso); border-color:var(--curso); background:var(--curso-soft)}
+.pill[data-st="hecho"]{color:var(--hecho); border-color:var(--hecho); background:var(--hecho-soft)}
+.pill[data-st="bloqueado"]{color:var(--bloq); border-color:var(--bloq); background:var(--bloq-soft)}
+.items{list-style:none; margin:0; padding:0 16px 4px 19px; display:grid; gap:2px}
+.item{display:flex; gap:10px; align-items:flex-start; padding:6px 8px; border-radius:7px; cursor:pointer; transition:background .12s}
+.item:hover{background:var(--surface-2)}
+.item input{
+  appearance:none; width:16px; height:16px; margin:2px 0 0; border:1.5px solid var(--line-2);
+  border-radius:4px; background:var(--surface); cursor:pointer; flex:none; position:relative; transition:.15s;
+}
+.item input:checked{background:var(--accent); border-color:var(--accent)}
+.item input:checked::after{
+  content:""; position:absolute; left:4.5px; top:1px; width:4px; height:9px;
+  border:solid var(--surface); border-width:0 2px 2px 0; transform:rotate(43deg);
+}
+:root[data-theme="dark"] .item input:checked::after{border-color:#08211E}
+.item span{font-size:14px; line-height:1.5; color:var(--ink-2)}
+.item input:checked + span{color:var(--ink-3); text-decoration:line-through; text-decoration-color:var(--line-2)}
+.item.deliv span{font-family:var(--f-ui)}
+.deliv-head{padding:10px 16px 2px 19px; display:flex; align-items:center; gap:8px}
+.deliv-head .eyebrow{color:var(--gold)}
+.deliv-head hr{flex:1; border:0; border-top:1px solid var(--line); margin:0}
+
+.card-foot{display:flex; gap:8px; align-items:center; flex-wrap:wrap; padding:10px 16px 13px 19px; border-top:1px solid var(--line); background:var(--surface-2)}
+.meta-in{
+  background:var(--surface); border:1px solid var(--line); border-radius:6px; padding:3px 8px;
+  font-size:12.5px; width:150px; outline:none;
+}
+.meta-in:focus{border-color:var(--accent)}
+.meta-in.date{width:140px; font-family:var(--f-mono); font-size:12px}
+
+/* ---------- notes ---------- */
+.notes{padding:0 16px 14px 19px; display:grid; gap:8px}
+.note{
+  background:var(--surface-2); border:1px solid var(--line); border-left:2px solid var(--gold);
+  border-radius:0 7px 7px 0; padding:9px 11px; display:grid; gap:6px;
+}
+.note .nhead{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.note time{font-family:var(--f-mono); font-size:11px; color:var(--ink-3)}
+.note p{font-size:13.5px; line-height:1.6; white-space:pre-wrap; color:var(--ink)}
+.note .nact{margin-left:auto; display:flex; gap:2px}
+.note.answered{border-left-color:var(--accent)}
+.note .answer{
+  border-top:1px dashed var(--line-2); padding-top:7px; font-size:13px; color:var(--ink-2);
+  white-space:pre-wrap; line-height:1.6;
+}
+.note .answer b{display:block; font-family:var(--f-mono); font-size:10.5px; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--accent); margin-bottom:3px; font-weight:600}
+.note-add{display:grid; gap:8px}
+.note-add textarea{
+  width:100%; min-height:64px; resize:vertical; background:var(--surface); border:1px solid var(--line);
+  border-radius:7px; padding:9px 11px; font-size:13.5px; line-height:1.55; outline:none;
+}
+.note-add textarea:focus{border-color:var(--accent)}
+.note-add .row{display:flex; gap:8px; align-items:center}
+.hint{font-size:12px; color:var(--ink-3)}
+
+/* ---------- consult modal ---------- */
+dialog{
+  border:1px solid var(--line); background:var(--surface); color:var(--ink); border-radius:12px;
+  padding:0; max-width:760px; width:calc(100vw - 32px); box-shadow:0 30px 80px -30px rgba(0,0,0,.55);
+}
+dialog::backdrop{background:rgba(10,18,17,.55); backdrop-filter:blur(2px)}
+.dlg-head{padding:18px 22px 14px; border-bottom:1px solid var(--line); display:flex; gap:14px; align-items:flex-start}
+.dlg-head h3{font-family:var(--f-display); font-size:21px; letter-spacing:-.01em}
+.dlg-head .x{margin-left:auto}
+.dlg-body{padding:18px 22px; display:grid; gap:16px; max-height:min(70vh,640px); overflow-y:auto}
+.dlg-foot{padding:14px 22px; border-top:1px solid var(--line); display:flex; gap:10px; align-items:center; flex-wrap:wrap; background:var(--surface-2)}
+.field{display:grid; gap:7px}
+.field > label{font-family:var(--f-mono); font-size:11px; letter-spacing:.09em; text-transform:uppercase; color:var(--ink-3)}
+.kinds{display:flex; gap:6px; flex-wrap:wrap}
+.kind{
+  border:1px solid var(--line-2); background:var(--surface); border-radius:99px; padding:5px 12px;
+  cursor:pointer; font-size:13px; color:var(--ink-2); transition:.15s;
+}
+.kind[aria-pressed="true"]{background:var(--accent); border-color:var(--accent); color:#fff}
+:root[data-theme="dark"] .kind[aria-pressed="true"]{color:#08211E}
+.field textarea{
+  width:100%; background:var(--surface); border:1px solid var(--line); border-radius:8px;
+  padding:10px 12px; font-size:13.5px; line-height:1.6; resize:vertical; outline:none;
+}
+.field textarea:focus{border-color:var(--accent)}
+pre.prompt{
+  margin:0; background:var(--sunk); border:1px solid var(--line); border-radius:8px; padding:12px 14px;
+  font-family:var(--f-mono); font-size:12px; line-height:1.65; white-space:pre-wrap; word-break:break-word;
+  max-height:260px; overflow-y:auto; color:var(--ink-2);
+}
+.howto{display:grid; gap:8px; background:var(--accent-soft); border:1px solid color-mix(in srgb, var(--accent) 35%, transparent); border-radius:8px; padding:12px 14px}
+.howto p{font-size:13px; line-height:1.6; color:var(--ink-2)}
+.howto p b{color:var(--ink)}
+.howto ol{margin:0; padding-left:18px; font-size:13px; line-height:1.7; color:var(--ink-2)}
+.howto code{font-family:var(--f-mono); font-size:12px; background:var(--surface); border:1px solid var(--line); border-radius:4px; padding:1px 5px}
+
+/* ---------- bitácora ---------- */
+.log{display:grid; gap:12px}
+.log-card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:14px 16px; display:grid; gap:9px; box-shadow:var(--shadow)}
+.log-card .lhead{display:flex; gap:10px; align-items:center; flex-wrap:wrap}
+.log-card .tag{font-family:var(--f-mono); font-size:10.5px; letter-spacing:.07em; text-transform:uppercase; color:var(--accent); border:1px solid var(--accent); background:var(--accent-soft); padding:2px 8px; border-radius:99px}
+.log-card .where{font-size:13px; color:var(--ink-2); font-weight:500}
+.empty{border:1px dashed var(--line-2); border-radius:var(--radius); padding:34px 24px; text-align:center; color:var(--ink-3); display:grid; gap:6px}
+.empty b{color:var(--ink-2); font-weight:600; font-size:15px}
+.toast{
+  position:fixed; left:50%; bottom:26px; transform:translateX(-50%) translateY(12px); opacity:0;
+  background:var(--ink); color:var(--paper); padding:9px 16px; border-radius:99px; font-size:13px;
+  pointer-events:none; transition:opacity .2s, transform .2s; z-index:80; box-shadow:var(--shadow);
+}
+.toast.on{opacity:1; transform:translateX(-50%) translateY(0)}
+@media (prefers-reduced-motion:reduce){*{transition:none !important; animation:none !important}}
+</style>
+
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="seal">MX · FISCAL</span>
+      <h1>Fiscalia <em>Digital</em> Transformation</h1>
+    </div>
+    <div class="grow"></div>
+    <div class="meter" title="Avance global">
+      <div class="bar"><i id="gbar" style="width:0%"></i></div>
+      <span class="pct" id="gpct">0%</span>
+    </div>
+    <span class="chip-save" id="saveChip" data-s="idle">listo</span>
+    <button class="btn sm" id="btnExport" type="button">Exportar</button>
+    <button class="btn sm" id="btnTheme" type="button" title="Cambiar tema">◐</button>
+  </header>
+
+  <div class="main">
+    <nav class="rail" id="rail" aria-label="Fases del plan"></nav>
+    <main class="content" id="content"></main>
+  </div>
+</div>
+
+<dialog id="dlg">
+  <div class="dlg-head">
+    <div>
+      <div class="eyebrow" id="dlgWhere">consulta</div>
+      <h3 id="dlgTitle">Consultar a Claude</h3>
+    </div>
+    <button class="btn ghost x" id="dlgClose" type="button" aria-label="Cerrar">✕</button>
+  </div>
+  <div class="dlg-body">
+    <div class="field">
+      <label>¿Qué necesitas de mí?</label>
+      <div class="kinds" id="dlgKinds"></div>
+    </div>
+    <div class="field">
+      <label for="dlgExtra">Precisión adicional (opcional)</label>
+      <textarea id="dlgExtra" rows="2" placeholder="Ej.: el socio fundador no quiere que nada salga a APIs externas; el PAC no tiene API de descarga masiva…"></textarea>
+    </div>
+    <div class="field">
+      <label>Consulta lista para enviarme</label>
+      <pre class="prompt" id="dlgPrompt"></pre>
+    </div>
+    <div class="howto">
+      <p><b>Dos formas de hacerme llegar esto:</b></p>
+      <ol>
+        <li>Copia la consulta y pégala en tu sesión de Claude (chat o Claude Code).</li>
+        <li>O déjalo como comentario en este artefacto mencionando <code>@claude</code>: pídeme en la sesión que lea los comentarios y contesto en el hilo.</li>
+      </ol>
+      <p>Cuando tengas mi respuesta, guárdala aquí con <b>Pegar respuesta</b> para que quede junto al subpaso.</p>
+    </div>
+  </div>
+  <div class="dlg-foot">
+    <button class="btn primary" id="dlgCopy" type="button">Copiar consulta</button>
+    <button class="btn" id="dlgSave" type="button">Guardar en bitácora</button>
+    <div class="grow" style="flex:1"></div>
+    <span class="hint" id="dlgHint"></span>
+  </div>
+</dialog>
+
+<dialog id="dlgAns">
+  <div class="dlg-head">
+    <div>
+      <div class="eyebrow">respuesta de claude</div>
+      <h3>Pegar respuesta</h3>
+    </div>
+    <button class="btn ghost x" id="ansClose" type="button" aria-label="Cerrar">✕</button>
+  </div>
+  <div class="dlg-body">
+    <div class="field">
+      <label for="ansText">Respuesta recibida</label>
+      <textarea id="ansText" rows="10" placeholder="Pega aquí lo que te respondí…"></textarea>
+    </div>
+  </div>
+  <div class="dlg-foot">
+    <button class="btn primary" id="ansSave" type="button">Guardar respuesta</button>
+    <button class="btn ghost" id="ansDel" type="button">Borrar respuesta</button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast"></div>
+
+<script type="application/json" id="app-state">
+{"v":1,"updated":null,"items":{},"steps":{},"consults":[]}
+</script>
+
+<script>
+/* ============================================================
+   PLAN — contenido fijo (derivado del documento de origen)
+   ============================================================ */
+const PLAN = [
+{
+  id:"F0", code:"Fase 0", name:"Postura personal y reglas de oro",
+  obj:"Fijar el encuadre antes de tocar herramientas: cómo me presento ante los socios, qué prometo y qué no, y qué límites me impongo con la IA y con los activos virtuales.",
+  steps:[
+    {id:"0.1", t:"Encuadre frente a los socios", items:[
+      "Definir mi rol: no soy \"el de la tecnología\", soy quien preserva y escala 30 años de criterio.",
+      "Acordar el lenguaje del proyecto: ningún proceso actual se califica de \"obsoleto\".",
+      "Delimitar por escrito la frontera entre opinión fiscal y actividad regulada por CNBV/Banxico.",
+      "Identificar un socio aliado temprano que valide avances y abra puertas internas."
+    ]},
+    {id:"0.2", t:"Reglas de oro — aceptación explícita", items:[
+      "Regla 1 · La IA asiste, el experto firma: ningún output llega al cliente sin revisión humana.",
+      "Regla 2 · El tesoro es la propiedad intelectual: solo APIs con garantía de no-entrenamiento (zero data retention).",
+      "Regla 3 · Gestión del cambio con empatía y precisión regulatoria."
+    ]},
+    {id:"0.E", kind:"deliv", t:"Entregables de la fase", items:[
+      "Documento de encuadre y alcance (1 página) aceptado por los socios.",
+      "Reglas de oro firmadas o al menos acusadas de recibido por el equipo."
+    ]}
+  ]
+},
+{
+  id:"F1", code:"Fase 1", name:"Inmersión, auditoría y mapeo del legado",
+  obj:"Entender la \"plomería\" operativa del despacho, la topografía de su conocimiento histórico y su exposición real a riesgos regulatorios emergentes, antes de tocar una sola herramienta.",
+  steps:[
+    {id:"1.1", t:"Mapeo de la base de datos histórica (el \"oro\" del despacho)", items:[
+      "Inventariar el acervo por tipo de soporte: PDFs escaneados, expedientes físicos, correos antiguos, carpetas de red, discos de socios retirados.",
+      "Clasificar por categoría jurídica y estratégica: criterios internos, resoluciones favorables, jurisprudencia citada en casos propios, modelos de defensa, dictámenes, opiniones técnicas.",
+      "Evaluar el estado de digitalización: cuánto es texto buscable vs. cuánto requiere OCR.",
+      "Identificar 20–30 \"documentos ancla\": los casos y criterios que los socios citan de memoria una y otra vez.",
+      "Levantar el mapa de conocimiento tácito: qué socio domina qué tema (comercio exterior, precios de transferencia, litigio, activos virtuales, sucesiones)."
+    ]},
+    {id:"1.2", t:"Auditoría del ciclo de vida del CFDI y cumplimiento recurrente", items:[
+      "Documentar el flujo completo: recepción → descarga masiva de XMLs → validación de sello/UUID → conciliación de PPD y complementos de pago → retenciones → papeles de trabajo.",
+      "Medir en horas/persona el costo actual de cada subproceso (línea base para el ROI posterior).",
+      "Mapear la validación contra el Art. 69-B del CFF (EFOS/EDOS) y, si aplica, 69 y 69-B Bis.",
+      "Revisar si existe proceso — aunque sea manual — de validación contra Lista de Personas Bloqueadas (UIF) y listas OFAC/GAFI."
+    ]},
+    {id:"1.3", t:"Evaluación del ecosistema de software actual", items:[
+      "Catalogar ERPs, contabilidad, nómina y facturación (CONTPAQi, Aspel, SAP B1, Odoo) e indicar cuáles exponen API/webhooks.",
+      "Verificar el PAC utilizado: ¿permite descarga masiva automatizada, timbrado programático o consulta de estatus por API?",
+      "Revisar la gestión documental vigente (SharePoint, Drive, servidor local) — define la arquitectura de ingestión del RAG."
+    ]},
+    {id:"1.4", t:"Gobernanza y bóveda de credenciales", items:[
+      "Diseñar la política de secretos desde el día uno: FIEL, CIEC, portales estatales, API keys de LLMs, tokens de PACs.",
+      "Implementar un gestor de secretos (1Password Business, Vaultwarden, HashiCorp Vault; o .env + git-crypt si el equipo es pequeño y técnico).",
+      "Definir niveles de acceso: operativo (descarga de XMLs) vs. estratégico (base histórica completa)."
+    ]},
+    {id:"1.5", t:"Diagnóstico preliminar de exposición a activos virtuales", items:[
+      "Preguntar directamente a los socios: ¿algún cliente opera con criptoactivos, tesorería en stablecoins, pagos en cripto, minería, staking o NFTs?",
+      "Revisar si el despacho ya emitió opiniones sobre criptoactivos (intangible para ISR, momento de acumulación, determinación de costo fiscal).",
+      "Identificar clientes que puedan calificar como \"Usuarios\" o entidades no reguladas bajo la Ley Fintech — define si hace falta profundidad CNBV/Banxico o solo óptica SAT."
+    ]},
+    {id:"1.E", kind:"deliv", t:"Entregables de la fase", items:[
+      "Mapa de conocimiento histórico priorizado.",
+      "Diagrama de flujo del ciclo CFDI con tiempos medidos.",
+      "Inventario de software con nivel de apertura (API sí/no).",
+      "Política de gestión de credenciales documentada.",
+      "Matriz de exposición a activos virtuales por cliente."
+    ]}
+  ]
+},
+{
+  id:"F2", code:"Fase 2", name:"Estructuración del conocimiento y preparación del entorno",
+  obj:"Construir el \"backstage\" técnico — la arquitectura de datos y contexto que hará que cualquier modelo razone con precisión fiscal mexicana, no con conocimiento genérico de internet.",
+  steps:[
+    {id:"2.1", t:"Configuración del entorno de desarrollo", items:[
+      "Instalar y configurar VS Code (o Cursor/Windsurf) con extensiones de Markdown, linting y control de versiones.",
+      "Inicializar repositorio Git privado (o self-hosted si la política de datos lo exige) y versionar todo: prompts, scripts, configuraciones.",
+      "Fijar la estructura de carpetas: /regimenes, /obligaciones, /activos-virtuales, /criterios-internos, /jurisprudencia, /prompts-sistema."
+    ]},
+    {id:"2.2", t:"Diseño de la taxonomía semántica (contextos en .md)", items:[
+      "Redactar archivos .md atómicos y auto-contenidos: un archivo = una pregunta específica (facilita el chunking).",
+      "Añadir frontmatter YAML: fecha de vigencia, régimen aplicable, fuente legal, nivel de confianza — permite filtrar por vigencia normativa.",
+      "Priorizar el corpus de criterios propios del despacho sobre la ley: la ley ya la conocen los LLMs; el criterio de 30 años no.",
+      "Incluir el módulo de activos virtuales: Art. 90/113-E LISR según tipo de operación, criterios SAT sobre minería y staking, obligaciones de reporte, cripto como bien vs. medio de pago, marco Ley Fintech."
+    ]},
+    {id:"2.3", t:"Sanitización y anonimización (privacy by design)", items:[
+      "Desarrollar script (Python + regex, o NER con spaCy/Presidio) que enmascare RFC, CURP, nombres, razones sociales, montos y domicilios fiscales.",
+      "Definir tres niveles de dato: (1) nunca sale del entorno local, (2) sale anonimizado a APIs comerciales, (3) sale completo solo bajo contrato con no-entrenamiento.",
+      "Documentar la política por escrito y hacerla conocer/firmar por los 12 miembros — es el escudo ante cualquier reclamo de secreto profesional."
+    ]},
+    {id:"2.4", t:"Prototipado visual de herramientas internas", items:[
+      "Maquetar en Figma o Excalidraw el chat interno, el dashboard de alertas y cualquier interfaz antes de programarla.",
+      "Validar el mockup con al menos un socio antes de escribir código — evita retrabajo y genera aliados internos."
+    ]},
+    {id:"2.E", kind:"deliv", t:"Entregables de la fase", items:[
+      "Repositorio estructurado y versionado.",
+      "Primeros 15–20 archivos .md de alto valor (criterios propios).",
+      "Script de anonimización funcional.",
+      "Política de manejo de datos frente a IA (documento firmado).",
+      "Mockups validados con un socio."
+    ]}
+  ]
+},
+{
+  id:"F3", code:"Fase 3", name:"Orquestación y automatización low-code (quick wins)",
+  obj:"Generar credibilidad rápida liberando horas operativas del equipo, sin tocar aún los procesos más sensibles o complejos.",
+  steps:[
+    {id:"3.1", t:"Arquitectura de flujos de trabajo", items:[
+      "Desplegar n8n self-hosted (control del dato) o Make/Zapier si se prioriza velocidad sobre soberanía.",
+      "Construir el primer flujo end-to-end: correo de recepción → extracción de XML → validación de sello y UUID → clasificación por tipo (I, E, N, T, P) → registro estructurado.",
+      "Documentar cada flujo con un diagrama simple para que alguien no técnico del despacho lo entienda."
+    ]},
+    {id:"3.2", t:"Automatización del cumplimiento continuo", items:[
+      "Automatizar el cruce mensual de RFCs de proveedores recurrentes contra el listado del Art. 69-B (definitivos, presuntos, desvirtuados).",
+      "Considerar el cruce contra opinión de cumplimiento negativa y, si aplica, contra Personas Bloqueadas de la UIF.",
+      "Generar reporte mensual automático (PDF/Excel) anexable al expediente como evidencia de debida diligencia."
+    ]},
+    {id:"3.3", t:"Gestión de excepciones (human-in-the-loop)", items:[
+      "Agregar nodos de decisión: ante ambigüedad (global cancelada fuera de plazo, complemento inconsistente, RFC no encontrado) el sistema alerta, no resuelve solo.",
+      "Enriquecer cada alerta con el contexto exacto del error y enrutarla al responsable (Slack/Teams/correo).",
+      "Establecer un SLA interno: cuánto tiempo hay para atender una alerta antes de escalar a un socio."
+    ]},
+    {id:"3.E", kind:"deliv", t:"Entregables de la fase", items:[
+      "Al menos 2 flujos n8n en producción (recepción de XML + validación 69-B).",
+      "Reporte mensual automatizado de debida diligencia de proveedores.",
+      "Protocolo de manejo de excepciones documentado."
+    ]}
+  ]
+},
+{
+  id:"F4", code:"Fase 4", name:"MVP del \"Oráculo Fiscal\" (sistema RAG)",
+  obj:"El proyecto insignia — convertir 30 años de criterio del despacho en una herramienta de consulta instantánea, precisa y auditable.",
+  steps:[
+    {id:"4.1", t:"Vectorización del legado (embeddings)", items:[
+      "Procesar el corpus limpio de la Fase 2 con un modelo de embeddings (text-embedding-3-large, voyage-3, o bge-m3 si debe correr 100% local).",
+      "Almacenar vectores en Chroma o Qdrant self-hosted (ideal para 12 usuarios), o Pinecone si se prefiere gestión en la nube.",
+      "Calibrar el chunking: punto de partida 500–800 tokens con 15% de solapamiento; chunks chicos pierden contexto legal, chunks grandes diluyen la recuperación."
+    ]},
+    {id:"4.2", t:"Integración y ajuste del LLM", items:[
+      "Conectar la base vectorial al LLM vía API y evaluar razonamiento legal en español mexicano, no solo benchmarks genéricos.",
+      "Configurar temperatura baja (0.1–0.3) para minimizar creatividad no deseada.",
+      "Diseñar el system prompt: cita obligatoria de fuente (documento, artículo, criterio interno, fecha de vigencia) y negativa a responder sin soporte suficiente.",
+      "Implementar doble verificación: el modelo recupera y cita, luego critica su propia respuesta contra el contexto antes de entregarla."
+    ]},
+    {id:"4.3", t:"Pruebas de estrés semántico y refinamiento", items:[
+      "Diseñar 30–50 preguntas de prueba, incluyendo casos ambiguos, preguntas trampa y casos donde la respuesta correcta es \"consulta a un humano\".",
+      "Ajustar umbral de similitud coseno y top_k según resultados.",
+      "Involucrar a un socio senior como validador de calidad — su criterio es el benchmark real, no una métrica automática."
+    ]},
+    {id:"4.4", t:"Módulo especializado: activos virtuales dentro del Oráculo", items:[
+      "Alimentar el submódulo: acumulación por enajenación de criptoactivos, minería/staking/airdrops, obligaciones de la Ley Fintech para IFPEs e IFCs, Travel Rule del GAFI para VASPs, postura de Banxico sobre cripto como medio de pago.",
+      "Usar el módulo como diferenciador comercial: capacidad de asesoría estructurada y verificable donde la competencia solo tiene intuición."
+    ]},
+    {id:"4.E", kind:"deliv", t:"Entregables de la fase", items:[
+      "Base vectorial funcional con 200–300 documentos indexados.",
+      "Interfaz de chat mínima funcional (Streamlit o bot de Slack).",
+      "Reporte de precisión sobre el set de pruebas.",
+      "Módulo de activos virtuales integrado."
+    ]}
+  ]
+},
+{
+  id:"F5", code:"Fase 5", name:"Gestión del cambio, adopción y visión",
+  obj:"Garantizar que la tecnología se integre a la cultura del despacho, no que quede como un experimento aislado.",
+  steps:[
+    {id:"5.1", t:"Despliegue en beta privada", items:[
+      "Elegir 1–2 usuarios piloto: un socio abierto a la tecnología y alguien del equipo operativo que sufra tareas repetitivas.",
+      "Acompañar personalmente las primeras sesiones: dónde dudan, qué preguntas falla el sistema, qué términos usan que el sistema no reconoce.",
+      "Llevar bitácora de fricciones de UX y ajustar antes de escalar."
+    ]},
+    {id:"5.2", t:"Presentación ejecutiva y capacitación", items:[
+      "Diseñar la presentación en clave de tiempo y legado, no de tecnología: \"esto tomaba X horas, ahora toma Y minutos\".",
+      "Capacitar en prompting básico: preguntas específicas, verificación de la fuente citada, cuándo NO confiar en la respuesta."
+    ]},
+    {id:"5.3", t:"Roadmap a mediano plazo", items:[
+      "Presentar próximos pasos: jurisprudencia SCJN/TFJA completa, proyecciones de pagos provisionales, módulo de precios de transferencia, práctica de activos virtuales como línea de negocio.",
+      "Estimar presupuesto de escalamiento: costo de API por volumen, cómputo local si aplica, licencias low-code."
+    ]},
+    {id:"5.E", kind:"deliv", t:"Entregables de la fase", items:[
+      "Reporte de resultados del piloto con métricas reales.",
+      "Presentación ejecutiva.",
+      "Plan de capacitación documentado.",
+      "Roadmap a 3/6/12 meses con presupuesto estimado."
+    ]}
+  ]
+},
+{
+  id:"F6", code:"Fase 6", name:"Gobierno de IA y cumplimiento regulatorio",
+  obj:"Asegurar que la adopción de IA y la eventual práctica en activos virtuales no generen un riesgo profesional, contractual o regulatorio mayor al beneficio que aportan.",
+  steps:[
+    {id:"6.1", t:"Responsabilidad profesional y secreto fiscal", items:[
+      "Conciliar la subida de información de clientes a APIs de terceros con el secreto profesional y las cláusulas de confidencialidad vigentes.",
+      "Actualizar cartas de servicios o contratos marco con una cláusula de uso de herramientas de IA, informando al cliente de forma transparente."
+    ]},
+    {id:"6.2", t:"Cumplimiento en materia de activos virtuales", items:[
+      "Evaluar si algún servicio ofrecido se acerca a actividad regulada bajo Ley Fintech (intermediario, custodio o exchange sin ser IFPE registrada ante CNBV).",
+      "Revisar obligaciones de LFPIORPI si el despacho interviene en operaciones relevantes: actividades vulnerables y avisos ante la UIF.",
+      "Mantener el módulo RAG de activos virtuales actualizado ante reformas fiscales y cambios GAFI/FATF."
+    ]},
+    {id:"6.3", t:"Gestión de riesgo de IA (model risk management ligero)", items:[
+      "Protocolo: toda respuesta del Oráculo usada para asesorar se revisa y \"firma\" por un fiscalista humano; nunca automatizar el envío IA → cliente.",
+      "Revisión trimestral del corpus para retirar criterios desactualizados por la Miscelánea Fiscal.",
+      "Registro de incidentes (alucinaciones, respuestas incorrectas) como mejora continua y evidencia de diligencia debida."
+    ]},
+    {id:"6.E", kind:"deliv", t:"Entregables de la fase", items:[
+      "Cláusula de uso de IA para contratos de cliente.",
+      "Matriz de riesgo regulatorio (IA + activos virtuales).",
+      "Protocolo de revisión humana obligatoria.",
+      "Calendario de actualización trimestral del corpus normativo."
+    ]}
+  ]
+}
+];
+
+const KINDS = [
+  {id:"impl",   label:"Propuesta de implementación", ask:"Dame una propuesta concreta de implementación: pasos ordenados, decisiones que debo tomar, herramientas específicas y qué hacer primero esta semana."},
+  {id:"riesgo", label:"Riesgos y controles",         ask:"Identifica los riesgos (fiscales, regulatorios, de confidencialidad y operativos) de lo que estoy anotando, y propón un control concreto para cada uno."},
+  {id:"check",  label:"Checklist operativo",         ask:"Conviértelo en un checklist operativo accionable, con responsable sugerido y criterio de \"terminado\" para cada punto."},
+  {id:"doc",    label:"Borrador de documento",       ask:"Redacta el borrador del documento o entregable que corresponde a este punto, listo para revisión de un socio."},
+  {id:"norma",  label:"Marco normativo aplicable",   ask:"Explica el marco normativo mexicano aplicable (artículos, reglas, criterios) señalando qué está firme, qué es interpretación y dónde conviene una opinión formal."},
+  {id:"prompt", label:"Prompt de sistema",           ask:"Escríbeme el system prompt o el prompt de trabajo que necesito para esto, listo para pegar."},
+  {id:"esf",    label:"Esfuerzo y presupuesto",      ask:"Estima esfuerzo (horas/persona), costo aproximado y qué se puede posponer sin dañar el resultado."},
+  {id:"obj",    label:"Objeciones de los socios",    ask:"Anticipa las objeciones que me harán los socios sobre esto y dame la respuesta que debería dar a cada una."}
+];
+</script>
+
+<script>
+/* ============================================================
+   Estado, persistencia y utilidades
+   ============================================================ */
+const $ = (s,r)=> (r||document).querySelector(s);
+const esc = s => String(s==null?"":s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid = () => Math.random().toString(36).slice(2,9);
+const MESES = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+function fecha(ts){ const d=new Date(ts); return d.getDate()+" "+MESES[d.getMonth()]+" "+d.getFullYear(); }
+function fechaHora(ts){ const d=new Date(ts); return fecha(ts)+" · "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"); }
+
+const LS_KEY = "fdt-state-v1";
+let STATE = (function(){
+  const base = {v:1, updated:null, items:{}, steps:{}, consults:[]};
+  let pub = base;
+  try { pub = Object.assign({}, base, JSON.parse($("#app-state").textContent)); } catch(e){}
+  let loc = null;
+  try { const raw = localStorage.getItem(LS_KEY); if(raw) loc = JSON.parse(raw); } catch(e){}
+  if(loc && loc.updated && (!pub.updated || loc.updated > pub.updated)) return Object.assign({}, base, loc);
+  return pub;
+})();
+
+let ART = null, SRC = null, MODE = "init", saveTimer = null, dirty = false;
+const OPEN_TAG = '<scr'+'ipt type="application/json" id="app-state">';
+const CLOSE_TAG = '</scr'+'ipt>';
+
+function chip(s, txt){ const c=$("#saveChip"); c.dataset.s=s; c.textContent=txt; }
+function mirror(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(STATE)); }catch(e){} }
+
+function touch(){
+  STATE.updated = new Date().toISOString();
+  mirror(); dirty = true;
+  if(MODE === "local"){ chip("local","solo en este dispositivo"); return; }
+  chip("saving","guardando…");
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(commit, 1800);
+}
+
+function inject(src, json){
+  const i = src.indexOf(OPEN_TAG); if(i < 0) throw new Error("sin bloque de estado");
+  const j = src.indexOf(CLOSE_TAG, i + OPEN_TAG.length); if(j < 0) throw new Error("bloque de estado abierto");
+  return src.slice(0, i + OPEN_TAG.length) + "\n" + json.replace(/</g,"\\u003c") + "\n" + src.slice(j);
+}
+
+async function commit(){
+  if(MODE === "init"){ clearTimeout(saveTimer); saveTimer = setTimeout(commit, 1200); return; }
+  if(!ART || !SRC){ MODE = "local"; chip("local","solo en este dispositivo"); return; }
+  try{
+    stashUI();
+    await ART.publish(inject(SRC, JSON.stringify(STATE)));
+    dirty = false; chip("saved","guardado");
+  }catch(err){
+    const code = err && err.code;
+    if(code === "conflict"){ chip("saving","actualizando…"); return; }
+    if(code === "not_writer" || code === "not_granted" || code === "not_declared" || code === "capability_disabled"){
+      MODE = "local"; chip("local","solo en este dispositivo"); return;
+    }
+    if(code === "rate_limited"){ clearTimeout(saveTimer); saveTimer = setTimeout(commit, 8000); chip("saving","guardando…"); return; }
+    chip("error","sin guardar — reintentando");
+    clearTimeout(saveTimer); saveTimer = setTimeout(commit, 6000);
+  }
+}
+
+(async function boot(){
+  try{ SRC = await (await fetch(location.href, {cache:"no-store"})).text(); }catch(e){ SRC = null; }
+  try{ ART = await window.claude.use("artifact"); }catch(e){ ART = null; }
+  if(ART && SRC){ MODE = "shared"; if(dirty){ chip("saving","guardando…"); commit(); } else chip("idle","sincronizado"); }
+  else { MODE = "local"; chip("local","solo en este dispositivo"); }
+})();
+
+/* ---------- helpers de dominio ---------- */
+const stepById = {}, phaseOf = {};
+PLAN.forEach(p => p.steps.forEach(s => { stepById[s.id] = s; phaseOf[s.id] = p; }));
+
+function sMeta(id){ return STATE.steps[id] || (STATE.steps[id] = {blocked:false, owner:"", due:"", notes:[]}); }
+function itemDone(sid,i){ return !!STATE.items[sid+"#"+i]; }
+function stepStat(s){
+  const total = s.items.length;
+  let done = 0; for(let i=0;i<total;i++) if(itemDone(s.id,i)) done++;
+  const m = STATE.steps[s.id];
+  let st = done === 0 ? "pendiente" : (done === total ? "hecho" : "curso");
+  if(m && m.blocked) st = "bloqueado";
+  return {done, total, st, notes: (m && m.notes) ? m.notes.length : 0};
+}
+function phaseStat(p){
+  let done=0, total=0, bloq=0, notes=0;
+  p.steps.forEach(s => { const st = stepStat(s); done+=st.done; total+=st.total; if(st.st==="bloqueado") bloq++; notes+=st.notes; });
+  return {done, total, bloq, notes, pct: total ? Math.round(done/total*100) : 0};
+}
+function globalStat(){
+  let done=0, total=0; const by={pendiente:0,curso:0,hecho:0,bloqueado:0};
+  PLAN.forEach(p => p.steps.forEach(s => { const st = stepStat(s); done+=st.done; total+=st.total; by[st.st]++; }));
+  return {done, total, by, pct: total ? Math.round(done/total*100) : 0};
+}
+const ST_LABEL = {pendiente:"pendiente", curso:"en curso", hecho:"hecho", bloqueado:"bloqueado"};
+
+/* ---------- vista ---------- */
+let VIEW = sessionStorage.getItem("fdt-view") || "dash";
+let FILTER = "todo", QUERY = "";
+function setView(v){ VIEW = v; sessionStorage.setItem("fdt-view", v); render(); window.scrollTo({top:0}); }
+function stashUI(){ try{ sessionStorage.setItem("fdt-view", VIEW); }catch(e){} }
+
+function toast(msg){
+  const t = $("#toast"); t.textContent = msg; t.classList.add("on");
+  clearTimeout(t._t); t._t = setTimeout(()=> t.classList.remove("on"), 2200);
+}
+async function copy(text){
+  try{ await navigator.clipboard.writeText(text); toast("Copiado al portapapeles"); return true; }
+  catch(e){
+    const ta = document.createElement("textarea"); ta.value = text; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    let ok=false; try{ ok = document.execCommand("copy"); }catch(_){}
+    ta.remove(); toast(ok ? "Copiado al portapapeles" : "No se pudo copiar — selecciona el texto manualmente");
+    return ok;
+  }
+}
+</script>
+
+<script>
+/* ============================================================
+   Render
+   ============================================================ */
+function renderRail(){
+  const g = globalStat();
+  let h = '<div class="rail-label eyebrow">Seguimiento</div>';
+  h += railBtn("dash","·","Panorama", g.pct, g.done+"/"+g.total, 0);
+  h += '<div class="rail-label eyebrow" style="margin-top:10px">Fases</div>';
+  PLAN.forEach(p => {
+    const st = phaseStat(p);
+    h += railBtn(p.id, p.code.replace("Fase ","F"), p.name, st.pct, st.done+"/"+st.total, st.bloq);
+  });
+  const pend = STATE.consults.filter(c => !c.ans).length;
+  h += '<div class="rail-label eyebrow" style="margin-top:10px">Claude</div>';
+  h += railBtn("log","✎","Bitácora de consultas", null, STATE.consults.length ? (pend ? pend+" por responder" : STATE.consults.length+"") : "", 0);
+  $("#rail").innerHTML = h;
+  $("#gbar").style.width = g.pct + "%";
+  $("#gpct").textContent = g.pct + "%";
+}
+function railBtn(id, code, name, pct, count, bloq){
+  return '<button class="phase-btn" type="button" data-act="view" data-view="'+id+'" aria-current="'+(VIEW===id)+'">'
+    + '<span class="row"><span class="code">'+esc(code)+'</span><span class="name">'+esc(name)+'</span>'
+    + (bloq ? '<span class="flag" title="subpasos bloqueados"></span>' : '')
+    + '<span class="count">'+esc(count)+'</span></span>'
+    + (pct===null ? '' : '<span class="mini"><i style="width:'+pct+'%"></i></span>')
+    + '</button>';
+}
+
+function render(){
+  renderRail();
+  const c = $("#content");
+  if(QUERY.trim()) c.innerHTML = viewSearch();
+  else if(VIEW === "dash") c.innerHTML = viewDash();
+  else if(VIEW === "log") c.innerHTML = viewLog();
+  else c.innerHTML = viewPhase(PLAN.find(p => p.id === VIEW) || PLAN[0]);
+  restoreDrafts();
+}
+
+function toolbar(){
+  const fs = [["todo","Todo"],["pendiente","Pendientes"],["curso","En curso"],["bloqueado","Bloqueados"],["hecho","Hechos"],["notas","Con notas"]];
+  return '<div class="toolbar">'
+    + '<label class="search"><span aria-hidden="true" style="color:var(--ink-3)">⌕</span>'
+    + '<input type="search" id="q" placeholder="Buscar en todo el plan: 69-B, RAG, UIF, chunking…" value="'+esc(QUERY)+'"></label>'
+    + '<div class="filters">' + fs.map(f => '<button type="button" data-act="filter" data-f="'+f[0]+'" aria-pressed="'+(FILTER===f[0])+'">'+f[1]+'</button>').join("") + '</div>'
+    + '</div>';
+}
+
+function viewPhase(p){
+  const st = phaseStat(p);
+  let h = '<section class="phase-head">'
+    + '<div class="eyebrow">'+esc(p.code)+' · '+st.pct+'% completado</div>'
+    + '<h2>'+esc(p.name)+'</h2>'
+    + '<p class="obj"><b>Objetivo.</b> '+esc(p.obj)+'</p>'
+    + '<div class="statline">'
+      + stat("hecho", st.done+" de "+st.total+" puntos")
+      + stat("bloq", st.bloq+" bloqueados")
+      + stat("pend", st.notes+" anotaciones")
+      + '<button class="btn sm" type="button" data-act="consult" data-phase="'+p.id+'">Consultar a Claude sobre esta fase</button>'
+    + '</div></section>';
+  h += toolbar();
+  const cards = p.steps.filter(passFilter).map(s => card(s, p)).join("");
+  h += cards ? '<div class="steps">'+cards+'</div>'
+             : '<div class="empty"><b>Nada que mostrar con este filtro</b><span>Cambia el filtro para ver el resto de los subpasos de la fase.</span></div>';
+  return h;
+}
+function stat(k, txt){ return '<span class="stat '+k+'"><span class="dot"></span>'+esc(txt)+'</span>'; }
+
+function passFilter(s){
+  const st = stepStat(s);
+  if(FILTER === "todo") return true;
+  if(FILTER === "notas") return st.notes > 0;
+  return st.st === FILTER;
+}
+
+function card(s, p){
+  const st = stepStat(s), m = sMeta(s.id);
+  const isDeliv = s.kind === "deliv";
+  let h = '<article class="card" data-st="'+st.st+'" id="s-'+s.id+'">';
+  h += '<div class="card-head">'
+    + '<span class="id">'+esc(isDeliv ? "◆" : s.id)+'</span>'
+    + '<div class="ttl"><h3>'+esc(s.t)+'</h3>'
+    + '<div class="sub">'+esc(p.code)+' · '+st.done+' de '+st.total+' puntos'+(st.notes ? ' · '+st.notes+' anotación'+(st.notes>1?'es':'') : '')+'</div></div>'
+    + '<span class="pill" data-st="'+st.st+'">'+ST_LABEL[st.st]+'</span>'
+    + '</div>';
+  if(isDeliv) h += '<div class="deliv-head"><span class="eyebrow">Entregables</span><hr></div>';
+  h += '<ul class="items">' + s.items.map((t,i) =>
+      '<li><label class="item'+(isDeliv?' deliv':'')+'"><input type="checkbox" data-act="tick" data-step="'+s.id+'" data-i="'+i+'"'+(itemDone(s.id,i)?" checked":"")+'><span>'+esc(t)+'</span></label></li>'
+    ).join("") + '</ul>';
+
+  h += '<div class="card-foot">'
+    + '<button class="btn sm" type="button" data-act="block" data-step="'+s.id+'">'+(m.blocked ? "Desbloquear" : "Marcar bloqueado")+'</button>'
+    + '<input class="meta-in" type="text" placeholder="Responsable" value="'+esc(m.owner||"")+'" data-act="owner" data-step="'+s.id+'">'
+    + '<input class="meta-in date" type="date" value="'+esc(m.due||"")+'" data-act="due" data-step="'+s.id+'" title="Fecha objetivo">'
+    + '<span style="flex:1"></span>'
+    + '<button class="btn sm" type="button" data-act="consult" data-step="'+s.id+'">Consultar a Claude</button>'
+    + '</div>';
+
+  h += '<div class="notes">';
+  (m.notes||[]).forEach(n => {
+    h += '<div class="note'+(n.ans?" answered":"")+'">'
+      + '<div class="nhead"><time>'+fechaHora(n.ts)+'</time>'
+      + '<span class="nact">'
+        + '<button class="btn ghost sm" type="button" data-act="consult" data-step="'+s.id+'" data-note="'+n.id+'">Consultar</button>'
+        + '<button class="btn ghost sm" type="button" data-act="answer" data-step="'+s.id+'" data-note="'+n.id+'">'+(n.ans?"Ver respuesta":"Pegar respuesta")+'</button>'
+        + '<button class="btn ghost sm" type="button" data-act="delnote" data-step="'+s.id+'" data-note="'+n.id+'" aria-label="Eliminar anotación">✕</button>'
+      + '</span></div>'
+      + '<p>'+esc(n.text)+'</p>'
+      + (n.ans ? '<div class="answer"><b>Respuesta de Claude</b>'+esc(n.ans)+'</div>' : '')
+      + '</div>';
+  });
+  h += '<div class="note-add">'
+    + '<textarea data-draft="'+s.id+'" data-act="draft" placeholder="Anota aquí lo que observaste, lo que decidiste o lo que te bloquea…"></textarea>'
+    + '<div class="row"><button class="btn primary sm" type="button" data-act="addnote" data-step="'+s.id+'">Añadir anotación</button>'
+    + '<span class="hint">Después podrás consultarme sobre esta anotación con un clic.</span></div>'
+    + '</div></div>';
+
+  return h + '</article>';
+}
+
+function viewDash(){
+  const g = globalStat();
+  let h = '<section class="phase-head">'
+    + '<div class="eyebrow">Panorama · '+ (STATE.updated ? "actualizado "+fechaHora(STATE.updated) : "sin actividad registrada") +'</div>'
+    + '<h2>Transformación digital del despacho, punto por punto</h2>'
+    + '<p class="obj">Siete fases, '+g.total+' puntos verificables. Marca lo hecho, anota lo que descubres en campo y consúltame sobre cualquier anotación cuando necesites una propuesta, un borrador o el marco normativo aplicable.</p>'
+    + '<div class="statline">'
+      + stat("hecho", g.by.hecho+" subpasos terminados")
+      + stat("curso", g.by.curso+" en curso")
+      + stat("bloq", g.by.bloqueado+" bloqueados")
+      + stat("pend", g.by.pendiente+" sin iniciar")
+    + '</div></section>';
+  h += toolbar();
+
+  h += '<div class="steps">';
+  PLAN.forEach(p => {
+    const st = phaseStat(p);
+    h += '<article class="card" data-st="'+(st.pct===100?"hecho":(st.done?"curso":"pendiente"))+'">'
+      + '<div class="card-head"><span class="id">'+esc(p.code.replace("Fase ","F"))+'</span>'
+      + '<div class="ttl"><h3>'+esc(p.name)+'</h3><div class="sub">'+esc(p.obj.slice(0,120))+(p.obj.length>120?"…":"")+'</div>'
+      + '<span class="mini" style="margin-top:9px; display:block"><i style="width:'+st.pct+'%"></i></span></div>'
+      + '<span class="pill" data-st="'+(st.bloq?"bloqueado":(st.pct===100?"hecho":(st.done?"curso":"pendiente")))+'">'+st.pct+'%</span>'
+      + '</div>'
+      + '<div class="card-foot"><span class="hint">'+st.done+' de '+st.total+' puntos'+(st.notes?' · '+st.notes+' anotaciones':'')+(st.bloq?' · '+st.bloq+' bloqueados':'')+'</span>'
+      + '<span style="flex:1"></span>'
+      + '<button class="btn sm" type="button" data-act="view" data-view="'+p.id+'">Abrir fase</button></div>'
+      + '</article>';
+  });
+  h += '</div>';
+
+  const bloq = [];
+  PLAN.forEach(p => p.steps.forEach(s => { if(stepStat(s).st === "bloqueado") bloq.push([p,s]); }));
+  const due = [];
+  PLAN.forEach(p => p.steps.forEach(s => { const m = STATE.steps[s.id]; if(m && m.due) due.push([p,s,m.due]); }));
+  due.sort((a,b)=> a[2] < b[2] ? -1 : 1);
+  const notes = [];
+  PLAN.forEach(p => p.steps.forEach(s => (sMeta(s.id).notes||[]).forEach(n => notes.push([p,s,n]))));
+  notes.sort((a,b)=> a[2].ts < b[2].ts ? 1 : -1);
+
+  if(bloq.length || due.length || notes.length){
+    h += '<div class="phase-head" style="margin-top:32px; border-bottom:0; padding-bottom:0"><h2 style="font-size:22px">Lo que pide atención</h2></div>';
+    h += '<div class="steps">';
+    if(bloq.length) h += listCard("Bloqueados", bloq.map(([p,s]) => '<li><span class="item" data-act="view" data-view="'+p.id+'"><span><b>'+esc(s.id)+'</b> · '+esc(s.t)+' <span class="hint">('+esc(p.code)+')</span></span></span></li>').join(""));
+    if(due.length) h += listCard("Fechas objetivo", due.slice(0,6).map(([p,s,d]) => '<li><span class="item" data-act="view" data-view="'+p.id+'"><span><span class="mono" style="color:var(--gold)">'+esc(d)+'</span> — <b>'+esc(s.id)+'</b> '+esc(s.t)+'</span></span></li>').join(""));
+    if(notes.length) h += listCard("Anotaciones recientes", notes.slice(0,5).map(([p,s,n]) =>
+        '<li><span class="item" data-act="view" data-view="'+p.id+'"><span><time class="mono" style="font-size:11px; color:var(--ink-3)">'+fecha(n.ts)+'</time> · <b>'+esc(s.id)+'</b> — '+esc(n.text.slice(0,150))+(n.text.length>150?"…":"")+'</span></span></li>').join(""));
+    h += '</div>';
+  }
+  return h;
+}
+function listCard(title, inner){
+  return '<article class="card"><div class="card-head"><div class="ttl"><h3>'+esc(title)+'</h3></div></div><ul class="items" style="padding-bottom:14px">'+inner+'</ul></article>';
+}
+
+function viewSearch(){
+  const q = QUERY.trim().toLowerCase();
+  let h = '<section class="phase-head"><div class="eyebrow">Búsqueda</div><h2>Resultados para “'+esc(QUERY.trim())+'”</h2></section>' + toolbar();
+  const out = [];
+  PLAN.forEach(p => p.steps.forEach(s => {
+    const hay = (s.t + " " + s.items.join(" ") + " " + (sMeta(s.id).notes||[]).map(n=>n.text+" "+(n.ans||"")).join(" ")).toLowerCase();
+    if(hay.indexOf(q) >= 0 && passFilter(s)) out.push(card(s,p));
+  }));
+  h += out.length ? '<div class="steps">'+out.join("")+'</div>'
+    : '<div class="empty"><b>Sin coincidencias</b><span>Prueba con otro término o limpia la búsqueda.</span></div>';
+  return h;
+}
+
+function viewLog(){
+  let h = '<section class="phase-head"><div class="eyebrow">Bitácora</div><h2>Consultas a Claude</h2>'
+    + '<p class="obj">Cada consulta guarda el contexto exacto del subpaso y la anotación que la originó. Copia el texto, pégamelo en tu sesión de Claude —o coméntalo en este artefacto mencionando <code>@claude</code>— y regresa la respuesta aquí.</p>'
+    + '<div class="statline"><button class="btn sm" type="button" data-act="consult" data-free="1">Nueva consulta libre</button></div></section>';
+  if(!STATE.consults.length){
+    return h + '<div class="empty"><b>Todavía no hay consultas</b><span>Desde cualquier subpaso o anotación, usa “Consultar a Claude”.</span></div>';
+  }
+  h += '<div class="log">';
+  STATE.consults.slice().reverse().forEach(c => {
+    h += '<article class="log-card">'
+      + '<div class="lhead"><span class="tag">'+esc(c.kindLabel||"consulta")+'</span>'
+      + '<span class="where">'+esc(c.where||"General")+'</span>'
+      + '<time class="mono" style="font-size:11px; color:var(--ink-3)">'+fechaHora(c.ts)+'</time>'
+      + '<span style="flex:1"></span>'
+      + '<button class="btn ghost sm" type="button" data-act="copyc" data-c="'+c.id+'">Copiar</button>'
+      + '<button class="btn ghost sm" type="button" data-act="answerc" data-c="'+c.id+'">'+(c.ans?"Ver respuesta":"Pegar respuesta")+'</button>'
+      + '<button class="btn ghost sm" type="button" data-act="delc" data-c="'+c.id+'" aria-label="Eliminar">✕</button></div>'
+      + '<pre class="prompt">'+esc(c.prompt)+'</pre>'
+      + (c.ans ? '<div class="note answered"><p><b style="font-family:var(--f-mono); font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent)">Respuesta de Claude</b><br>'+esc(c.ans)+'</p></div>' : '<span class="hint">Sin respuesta registrada.</span>')
+      + '</article>';
+  });
+  return h + '</div>';
+}
+</script>
+
+<script>
+/* ============================================================
+   Consulta a Claude
+   ============================================================ */
+let DLG = {phaseId:null, stepId:null, noteId:null, kind:"impl", free:false};
+let ANS = null;
+
+function ctxWhere(){
+  if(DLG.free) return "Consulta general del plan";
+  if(DLG.stepId){ const s = stepById[DLG.stepId], p = phaseOf[DLG.stepId]; return p.code+" · "+(s.kind==="deliv" ? "Entregables" : s.id+" "+s.t); }
+  const p = PLAN.find(x => x.id === DLG.phaseId); return p ? p.code+" · "+p.name : "Plan";
+}
+
+function buildPrompt(){
+  const k = KINDS.find(x => x.id === DLG.kind) || KINDS[0];
+  const extra = ($("#dlgExtra").value || "").trim();
+  const L = [];
+  L.push("Contexto: soy el responsable de la transformación digital de un despacho fiscal boutique en México — 12 personas, 30 años de trayectoria, clientela patrimonial y empresarial madura, con exposición creciente a activos virtuales.");
+  L.push("Actúa como fiscalista mexicano con criterio regulatorio (CFF, LISR, Ley Fintech, CNBV/Banxico, UIF/LFPIORPI) y a la vez como arquitecto de IA aplicada. Sé concreto y operativo.");
+  L.push("");
+  if(!DLG.free){
+    const p = DLG.stepId ? phaseOf[DLG.stepId] : PLAN.find(x => x.id === DLG.phaseId);
+    if(p){ L.push("FASE: "+p.code+" — "+p.name); L.push("Objetivo de la fase: "+p.obj); }
+    if(DLG.stepId){
+      const s = stepById[DLG.stepId], st = stepStat(s), m = sMeta(s.id);
+      L.push("");
+      L.push("SUBPASO: "+(s.kind==="deliv" ? "Entregables de la fase" : s.id+" — "+s.t));
+      L.push("Estado: "+ST_LABEL[st.st]+" ("+st.done+" de "+st.total+" puntos)"+(m.owner?" · responsable: "+m.owner:"")+(m.due?" · fecha objetivo: "+m.due:""));
+      const hechos = s.items.filter((_,i)=> itemDone(s.id,i)), falta = s.items.filter((_,i)=> !itemDone(s.id,i));
+      if(hechos.length){ L.push("Ya cubierto:"); hechos.forEach(t => L.push("  [x] "+t)); }
+      if(falta.length){ L.push("Pendiente:"); falta.forEach(t => L.push("  [ ] "+t)); }
+      const n = (m.notes||[]).find(x => x.id === DLG.noteId);
+      if(n){
+        L.push("");
+        L.push("MI ANOTACIÓN ("+fecha(n.ts)+"):");
+        L.push('"""'); L.push(n.text); L.push('"""');
+      } else if((m.notes||[]).length){
+        L.push("");
+        L.push("Anotaciones registradas en este subpaso:");
+        m.notes.slice(-3).forEach(x => L.push("  · ("+fecha(x.ts)+") "+x.text));
+      }
+    } else if(p){
+      const pend = [];
+      p.steps.forEach(s => { const st = stepStat(s); if(st.st !== "hecho") pend.push("  · "+(s.kind==="deliv"?"Entregables":s.id+" "+s.t)+" — "+ST_LABEL[st.st]+" ("+st.done+"/"+st.total+")"); });
+      if(pend.length){ L.push(""); L.push("Subpasos abiertos de la fase:"); pend.forEach(x => L.push(x)); }
+    }
+  }
+  if(extra){ L.push(""); L.push("PRECISIÓN ADICIONAL: "+extra); }
+  L.push("");
+  L.push("LO QUE NECESITO DE TI:");
+  L.push(k.ask);
+  L.push("");
+  L.push("Responde en español de México. Cita la fuente normativa cuando exista, distingue lo que está firme de lo que es interpretación, y dime explícitamente cuándo esto debe validarlo un socio antes de moverse.");
+  return L.join("\n");
+}
+
+function refreshDlg(){
+  $("#dlgKinds").innerHTML = KINDS.map(k => '<button class="kind" type="button" data-act="kind" data-k="'+k.id+'" aria-pressed="'+(DLG.kind===k.id)+'">'+esc(k.label)+'</button>').join("");
+  $("#dlgWhere").textContent = ctxWhere();
+  $("#dlgPrompt").textContent = buildPrompt();
+}
+function openConsult(opts){
+  DLG = Object.assign({phaseId:null, stepId:null, noteId:null, kind:DLG.kind||"impl", free:false}, opts);
+  if(DLG.stepId) DLG.phaseId = phaseOf[DLG.stepId].id;
+  $("#dlgExtra").value = "";
+  $("#dlgTitle").textContent = DLG.noteId ? "Consultar sobre esta anotación" : "Consultar a Claude";
+  $("#dlgHint").textContent = "";
+  refreshDlg();
+  $("#dlg").showModal();
+}
+
+/* ---------- exportación ---------- */
+function buildReport(){
+  const g = globalStat(); const L = [];
+  L.push("# Fiscalia Digital Transformation — estado del plan");
+  L.push("");
+  L.push("Avance global: **"+g.pct+"%** ("+g.done+" de "+g.total+" puntos). "+g.by.hecho+" subpasos terminados, "+g.by.curso+" en curso, "+g.by.bloqueado+" bloqueados, "+g.by.pendiente+" sin iniciar.");
+  L.push("");
+  L.push("Corte: "+fechaHora(STATE.updated || Date.now()));
+  PLAN.forEach(p => {
+    const st = phaseStat(p);
+    L.push(""); L.push("## "+p.code+" — "+p.name+" ("+st.pct+"%)");
+    L.push("*"+p.obj+"*");
+    p.steps.forEach(s => {
+      const ss = stepStat(s), m = sMeta(s.id);
+      L.push(""); L.push("### "+(s.kind==="deliv" ? "Entregables" : s.id+" "+s.t)+" — "+ST_LABEL[ss.st]+" ("+ss.done+"/"+ss.total+")"
+        + (m.owner ? " · "+m.owner : "") + (m.due ? " · objetivo "+m.due : ""));
+      s.items.forEach((t,i) => L.push("- ["+(itemDone(s.id,i)?"x":" ")+"] "+t));
+      (m.notes||[]).forEach(n => {
+        L.push("  > **Anotación "+fecha(n.ts)+":** "+n.text.replace(/\n/g," "));
+        if(n.ans) L.push("  > **Respuesta de Claude:** "+n.ans.replace(/\n/g," "));
+      });
+    });
+  });
+  if(STATE.consults.length){
+    L.push(""); L.push("## Bitácora de consultas");
+    STATE.consults.forEach(c => {
+      L.push(""); L.push("### "+(c.kindLabel||"Consulta")+" — "+(c.where||"")+" ("+fechaHora(c.ts)+")");
+      L.push("```"); L.push(c.prompt); L.push("```");
+      if(c.ans){ L.push("**Respuesta:** "+c.ans); }
+    });
+  }
+  return L.join("\n");
+}
+async function doExport(){
+  const md = buildReport();
+  let dl = null; try{ dl = await window.claude.use("downloads"); }catch(e){}
+  if(dl){
+    try{ await dl.save({filename:"transformacion-digital-despacho.md", data:md}); toast("Reporte guardado"); return; }
+    catch(err){ if(err && err.code === "declined"){ return; } }
+  }
+  copy(md);
+}
+</script>
+
+<script>
+/* ============================================================
+   Interacción
+   ============================================================ */
+function draftKey(id){ return "fdt-draft-"+id; }
+function restoreDrafts(){
+  document.querySelectorAll("textarea[data-draft]").forEach(ta => {
+    try{ const v = sessionStorage.getItem(draftKey(ta.dataset.draft)); if(v) ta.value = v; }catch(e){}
+  });
+}
+
+document.addEventListener("click", ev => {
+  const el = ev.target.closest("[data-act]"); if(!el) return;
+  const a = el.dataset.act;
+
+  if(a === "view"){ QUERY = ""; setView(el.dataset.view); return; }
+  if(a === "filter"){ FILTER = el.dataset.f; render(); return; }
+  if(a === "tick"){
+    const key = el.dataset.step+"#"+el.dataset.i;
+    if(el.checked) STATE.items[key] = 1; else delete STATE.items[key];
+    touch();
+    const c = el.closest(".card"), s = stepById[el.dataset.step], st = stepStat(s);
+    c.dataset.st = st.st;
+    const pill = c.querySelector(".pill"); pill.dataset.st = st.st; pill.textContent = ST_LABEL[st.st];
+    c.querySelector(".card-head .sub").textContent = phaseOf[s.id].code+" · "+st.done+" de "+st.total+" puntos"+(st.notes ? " · "+st.notes+" anotación"+(st.notes>1?"es":"") : "");
+    renderRail();
+    return;
+  }
+  if(a === "block"){ const m = sMeta(el.dataset.step); m.blocked = !m.blocked; touch(); render(); return; }
+  if(a === "addnote"){
+    const sid = el.dataset.step, ta = document.querySelector('textarea[data-draft="'+sid+'"]');
+    const text = (ta.value||"").trim(); if(!text){ ta.focus(); return; }
+    sMeta(sid).notes.push({id:uid(), ts:new Date().toISOString(), text:text, ans:""});
+    try{ sessionStorage.removeItem(draftKey(sid)); }catch(e){}
+    ta.value = ""; touch(); render();
+    const c = document.getElementById("s-"+sid); if(c) c.scrollIntoView({block:"nearest"});
+    return;
+  }
+  if(a === "delnote"){
+    if(!confirm("¿Eliminar esta anotación?")) return;
+    const m = sMeta(el.dataset.step); m.notes = m.notes.filter(n => n.id !== el.dataset.note); touch(); render(); return;
+  }
+  if(a === "consult"){
+    openConsult({stepId: el.dataset.step || null, phaseId: el.dataset.phase || null, noteId: el.dataset.note || null, free: el.dataset.free === "1"});
+    return;
+  }
+  if(a === "kind"){ DLG.kind = el.dataset.k; refreshDlg(); return; }
+  if(a === "answer"){
+    const n = (sMeta(el.dataset.step).notes||[]).find(x => x.id === el.dataset.note);
+    ANS = {kind:"note", stepId:el.dataset.step, noteId:el.dataset.note};
+    $("#ansText").value = n && n.ans ? n.ans : ""; $("#dlgAns").showModal(); $("#ansText").focus();
+    return;
+  }
+  if(a === "answerc"){
+    const c = STATE.consults.find(x => x.id === el.dataset.c);
+    ANS = {kind:"consult", cid:el.dataset.c};
+    $("#ansText").value = c && c.ans ? c.ans : ""; $("#dlgAns").showModal(); $("#ansText").focus();
+    return;
+  }
+  if(a === "copyc"){ const c = STATE.consults.find(x => x.id === el.dataset.c); if(c) copy(c.prompt); return; }
+  if(a === "delc"){
+    if(!confirm("¿Eliminar esta consulta de la bitácora?")) return;
+    STATE.consults = STATE.consults.filter(x => x.id !== el.dataset.c); touch(); render(); return;
+  }
+});
+
+document.addEventListener("input", ev => {
+  const el = ev.target, a = el.dataset && el.dataset.act;
+  if(el.id === "q"){
+    QUERY = el.value;
+    clearTimeout(el._t); el._t = setTimeout(() => {
+      const pos = el.selectionStart; render();
+      const q = $("#q"); if(q){ q.focus(); try{ q.setSelectionRange(pos,pos); }catch(e){} }
+    }, 240);
+    return;
+  }
+  if(a === "draft"){ try{ sessionStorage.setItem(draftKey(el.dataset.draft), el.value); }catch(e){} return; }
+  if(a === "owner"){ sMeta(el.dataset.step).owner = el.value; touch(); return; }
+  if(a === "due"){ sMeta(el.dataset.step).due = el.value; touch(); renderRail(); return; }
+  if(el.id === "dlgExtra"){ $("#dlgPrompt").textContent = buildPrompt(); return; }
+});
+
+$("#dlgClose").onclick = () => $("#dlg").close();
+$("#dlgCopy").onclick = () => copy(buildPrompt());
+$("#dlgSave").onclick = () => {
+  const k = KINDS.find(x => x.id === DLG.kind) || KINDS[0];
+  STATE.consults.push({id:uid(), ts:new Date().toISOString(), where:ctxWhere(), kindLabel:k.label,
+    stepId:DLG.stepId||null, noteId:DLG.noteId||null, prompt:buildPrompt(), ans:""});
+  touch();
+  $("#dlgHint").textContent = "Guardada en la bitácora.";
+  renderRail();
+};
+$("#ansClose").onclick = () => $("#dlgAns").close();
+$("#ansSave").onclick = () => {
+  const v = $("#ansText").value.trim();
+  if(ANS && ANS.kind === "note"){
+    const n = (sMeta(ANS.stepId).notes||[]).find(x => x.id === ANS.noteId); if(n) n.ans = v;
+  } else if(ANS && ANS.kind === "consult"){
+    const c = STATE.consults.find(x => x.id === ANS.cid); if(c) c.ans = v;
+  }
+  touch(); $("#dlgAns").close(); render();
+};
+$("#ansDel").onclick = () => { $("#ansText").value = ""; $("#ansSave").click(); };
+$("#btnExport").onclick = doExport;
+$("#btnTheme").onclick = () => {
+  const cur = document.documentElement.getAttribute("data-theme");
+  const dark = cur ? cur === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  const next = dark ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  try{ localStorage.setItem("fdt-theme", next); }catch(e){}
+};
+try{ const t = localStorage.getItem("fdt-theme"); if(t) document.documentElement.setAttribute("data-theme", t); }catch(e){}
+
+render();
+</script>
