@@ -404,6 +404,60 @@
     main{padding-top:1.4rem;}
     .phase{grid-template-columns:1fr;}
   }
+
+  /* ---------- Revision markers ---------- */
+  .rev{
+    display:inline-block; font-family:"IBM Plex Mono",monospace; font-size:.6rem;
+    letter-spacing:.08em; text-transform:uppercase; padding:.08rem .38rem; border-radius:3px;
+    background:var(--brand-2-soft); color:var(--brand-2); font-weight:600;
+    margin-left:.5rem; border:1px solid var(--brand-2); vertical-align:middle;
+  }
+  .rev.nuevo{background:var(--brand-soft); color:var(--brand); border-color:var(--brand);}
+
+  /* ---------- Diagram ---------- */
+  figure.dg{
+    margin:1.5rem 0; border:1px solid var(--line); border-radius:10px;
+    background:var(--surface); padding:1.3rem 1rem 1rem; overflow-x:auto;
+  }
+  figure.dg svg{display:block; max-width:100%; height:auto; margin:0 auto;}
+  figure.dg figcaption{
+    margin:1rem auto 0; font-size:.82rem; color:var(--ink-faint);
+    text-align:center; max-width:58ch;
+  }
+  .dg-box{fill:var(--surface-2); stroke:var(--ink-soft); stroke-width:1.2;}
+  .dg-t{fill:var(--ink); font-family:"Public Sans",sans-serif; font-size:13px; font-weight:600;}
+  .dg-s{fill:var(--ink-soft); font-family:"IBM Plex Mono",monospace; font-size:10.5px;}
+  .dg-l{fill:var(--ink-faint); font-family:"IBM Plex Mono",monospace; font-size:10.5px;}
+  .dg-line{stroke:var(--ink-soft); stroke-width:1.2; fill:none;}
+  .dg-head{fill:var(--ink-soft);}
+  .dg-acc{stroke:var(--brand-2); stroke-width:1.2; fill:none;}
+  .dg-acc-box{fill:var(--brand-2-soft); stroke:var(--brand-2); stroke-width:1.2;}
+  .dg-acc-t{fill:var(--brand-2); font-family:"IBM Plex Mono",monospace; font-size:10.5px; font-weight:600;}
+  .dg-head-acc{fill:var(--brand-2);}
+  .dg-band{fill:var(--brand-soft); stroke:var(--brand); stroke-width:1.2;}
+  .dg-band-t{fill:var(--brand); font-family:"Public Sans",sans-serif; font-size:12.5px; font-weight:600;}
+  .dg-band-s{fill:var(--brand); font-family:"IBM Plex Mono",monospace; font-size:10.5px;}
+  .dg-dash{stroke:var(--brand); stroke-width:1.1; stroke-dasharray:4 4; fill:none;}
+  .dg-head-b{fill:var(--brand);}
+
+  /* ---------- Stack decision cards ---------- */
+  .stack-grid{display:grid; gap:.9rem; margin:1.2rem 0;}
+  @media (min-width:760px){ .stack-grid{grid-template-columns:1fr 1fr;} }
+  .stack-card{
+    border:1px solid var(--line); border-radius:8px; padding:1rem 1.1rem;
+    background:var(--surface); display:flex; flex-direction:column; gap:.4rem;
+  }
+  .stack-card.pick{border-color:var(--brand-2); border-width:1.5px;}
+  .stack-card h4{margin:0; font-size:1rem; display:flex; justify-content:space-between; align-items:baseline; gap:.6rem;}
+  .stack-card .verdict{
+    font-family:"IBM Plex Mono",monospace; font-size:.66rem; letter-spacing:.06em;
+    text-transform:uppercase; color:var(--ink-faint); white-space:nowrap; font-weight:600;
+  }
+  .stack-card.pick .verdict{color:var(--brand-2);}
+  .stack-card p{margin:0; font-size:.88rem;}
+  .stack-card .pro, .stack-card .con{font-size:.85rem; display:flex; gap:.45rem;}
+  .stack-card .pro::before{content:"+"; color:var(--risk-low); font-weight:700; flex:none;}
+  .stack-card .con::before{content:"−"; color:var(--risk-high); font-weight:700; flex:none;}
 </style>
 
 <header class="masthead">
@@ -412,10 +466,10 @@
     <h1>Plan de acción — Sistema de cumplimiento PLD/FT</h1>
     <p class="lede">Blueprint para una herramienta digital de identificación de clientes, monitoreo de perfil transaccional, gestión de riesgos y generación de alertas, más el diseño de la metodología de riesgo y la estructura del Manual de Políticas Internas conforme a los artículos 37 y 37 Bis.</p>
     <div class="meta-row">
-      <span class="meta-chip">Estado: <b>borrador para revisión</b></span>
-      <span class="meta-chip">Fecha: <b>17 ago 2026</b></span>
-      <span class="meta-chip">Base normativa: <b>DOF 07/08/2026 · Cap. X, Art. 37 y 37 Bis</b></span>
-      <span class="meta-chip">Siguiente paso: <b>aprobación para construir</b></span>
+      <span class="meta-chip">Versión: <b>v2 — incluye visión de la Fase 2</b></span>
+      <span class="meta-chip">Fecha: <b>2 sep 2026</b></span>
+      <span class="meta-chip">Fecha límite: <b>1 mar 2027</b></span>
+      <span class="meta-chip">Base normativa: <b>DOF 07/08/2026 · Arts. 10 Septies, 23 Ter, 37 y 37 Bis</b></span>
       <span class="meta-chip">UMA 2026: <b>$117.31 MXN/día</b></span>
     </div>
   </div>
@@ -437,11 +491,20 @@
       <li class="sub"><a href="#art37">4.1 Requisitos del Art. 37</a></li>
       <li class="sub"><a href="#matriz">4.2 Matriz Art. 37 Bis (I–XIV)</a></li>
       <li class="sub"><a href="#complementarias">4.3 Disposiciones complementarias</a></li>
+      <li class="sub"><a href="#indice-manual">4.4 Índice del Manual</a></li>
       <li><a href="#umbrales">5. Umbrales normativos</a></li>
       <li class="sub"><a href="#tabla-umbrales">5.1 Tabla Art. 17 LFPIORPI</a></li>
       <li class="sub"><a href="#tabla-fedatarios">5.2 Fedatarios y comercio exterior</a></li>
       <li class="sub"><a href="#efectivo-nota">5.3 Restricción al efectivo y metales</a></li>
-      <li><a href="#siguientes">6. Próximos pasos</a></li>
+      <li><a href="#fase2">6. La herramienta (Fase 2)</a></li>
+      <li class="sub"><a href="#por-que">6.1 Por qué deja de bastar Excel</a></li>
+      <li class="sub"><a href="#flujo">6.2 Dónde disparan los controles</a></li>
+      <li class="sub"><a href="#modelo-datos">6.3 Modelo de datos</a></li>
+      <li class="sub"><a href="#roles">6.4 Roles y confidencialidad</a></li>
+      <li class="sub"><a href="#pantallas">6.5 Pantallas</a></li>
+      <li class="sub"><a href="#stack">6.6 Plataforma</a></li>
+      <li class="sub"><a href="#ruta">6.7 Ruta al 1 de marzo</a></li>
+      <li><a href="#siguientes">7. Decisiones pendientes</a></li>
     </ul>
   </nav>
 
@@ -455,7 +518,16 @@
         <li><b>Un plan de acción</b> para una herramienta digital que conserve expedientes, construya el perfil transaccional de cada cliente, se alimente de una metodología de riesgo, la ejecute, genere alertas de riesgo alto / PEP / listas, y vigile el uso de efectivo y metales preciosos.</li>
         <li><b>Una metodología de gestión de riesgos</b> propia, con factores, indicadores ponderados y mitigantes — el insumo que el sistema ejecuta.</li>
         <li><b>La estructura del Manual de Políticas Internas</b>, mapeada punto por punto contra las catorce fracciones del Art. 37 Bis.</li>
+        <li><b>La visión de la herramienta a construir</b> (sección 6): qué automatiza, cómo se modela, quién ve qué y sobre qué plataforma. <span class="rev nuevo">nuevo en v2</span></li>
       </ul>
+      <div class="callout warn">
+        <span class="callout-title">La lógica de fondo de la reforma</span>
+        <p>El Manual dejó de ser un documento que reproduce la ley. Ahora debe describir <b>cómo opera realmente</b> el sistema de prevención, y el sistema debe producir la evidencia de que se cumple lo que el Manual promete. La consecuencia práctica es incómoda pero clara: <b>un Manual genérico o desalineado de la operación es en sí mismo un hallazgo</b> — si documenta procedimientos que en la práctica no se ejecutan, esa discrepancia revela la deficiencia. Por eso el sistema y el Manual se diseñan juntos y se mantienen sincronizados.</p>
+      </div>
+      <div class="callout">
+        <span class="callout-title">La fecha que manda no son los 90 días</span>
+        <p>El plazo de 90 días naturales aplica a quien se da de alta desde ahora. Para un sujeto obligado <b>ya registrado</b> —que ya agotó ese plazo—, el régimen transitorio fija el <b>1 de marzo de 2027</b> para contar con el Manual actualizado, incluida la metodología de enfoque basado en riesgos. Ese es el calendario real de este proyecto: quedan alrededor de 26 semanas.</p>
+      </div>
     </section>
 
     <section id="sistema">
@@ -469,7 +541,7 @@
         <p>Repositorio central por cliente o usuaria (persona física, moral o fideicomiso) con control de vigencia documental.</p>
         <ul>
           <li>Identificación oficial, RFC, CURP, comprobante de domicilio y, en personas morales, acta constitutiva y poderes.</li>
-          <li>Identificación y verificación del <b>beneficiario controlador</b>: cadena de propiedad o control, porcentaje de participación, personas que ejercen control por otros medios.</li>
+          <li>Identificación del <b>beneficiario controlador</b> siguiendo la cascada obligatoria del Art. 23 Quinquies, en este orden: <span class="mono">1)</span> persona física con 25% o más del capital, directa o indirectamente; <span class="mono">2)</span> si no la hay, quien ejerce control por otros medios; <span class="mono">3)</span> si tampoco, la persona física con el cargo administrativo de mayor jerarquía. El expediente registra <b>qué escalón se aplicó y con qué evidencia</b> — no basta el nombre. En fideicomisos se sigue la cadena hasta el control efectivo. <span class="rev">corregido</span></li>
           <li>Documentos digitalizados con alerta automática de expedientes incompletos o vencidos.</li>
           <li>Bitácora de altas, bajas y actualizaciones de datos, con usuario y fecha.</li>
           <li>Campo de grado de riesgo vigente y fecha de próxima revisión (alimentado por el Módulo 4).</li>
@@ -482,7 +554,7 @@
         <p>Registro histórico de operaciones por cliente y construcción de un perfil transaccional esperado contra el cual se comparan las operaciones reales.</p>
         <ul>
           <li>Captura de cada operación: fecha, monto, moneda, tipo de acto, medio de pago, contraparte.</li>
-          <li>Perfil esperado definido al alta (rango de monto, frecuencia, tipo de operación habitual) y actualizado en cada revisión periódica.</li>
+          <li>Perfil esperado definido al alta con los cuatro elementos que exige el Art. 23 Ter: <b>montos</b>, <b>número y frecuencia</b> de operaciones, <b>origen y destino de los recursos</b>, e <b>información declarada por el propio cliente</b>. Se actualiza en cada revisión periódica. <span class="rev">corregido</span></li>
           <li>Motor de comparación operación-vs-perfil que marca desviaciones (monto atípico, frecuencia inusual, contraparte nueva de alto riesgo) para revisión manual.</li>
           <li>Acumulación de operaciones por cliente para efectos de los umbrales de aviso (alimenta al Módulo 8-bis / fracc. VIII).</li>
         </ul>
@@ -504,7 +576,7 @@
         <div class="module-head"><h4>Módulo 4 — Motor de ejecución de la metodología</h4><span class="module-num">SCORING AUTOMÁTICO</span></div>
         <p>Aplica la metodología cargada en el Módulo 3 a cada expediente y calcula el grado de riesgo.</p>
         <ul>
-          <li>Recalificación automática programada (según la periodicidad de la sección 3.3) y recalificación disparada por eventos (dato nuevo, operación atípica, coincidencia en lista, PEP detectado).</li>
+          <li>Recalificación automática programada <b>al menos cada seis meses</b> —más frecuente a mayor riesgo, ver 3.3— y recalificación disparada por eventos (dato nuevo, operación atípica, coincidencia en lista, PEP detectado). <span class="rev">corregido</span></li>
           <li>Bitácora histórica de calificaciones por cliente — nunca se sobrescribe la calificación anterior, se versiona.</li>
           <li>Salida: grado de riesgo (Bajo / Medio / Alto) + el detalle de qué factor lo empujó ahí, para justificar la decisión ante auditoría.</li>
         </ul>
@@ -516,8 +588,9 @@
         <p>Convierte las salidas del Módulo 4 y las coincidencias de listas en una bandeja de trabajo con flujo de resolución.</p>
         <ul>
           <li>Depuración periódica de todo el padrón de clientes contra listas de personas bloqueadas / de interés emitidas por autoridades nacionales y organismos internacionales, con coincidencia aproximada de nombres (tolerante a variaciones y homónimos).</li>
-          <li>Identificación y marcado de Personas Políticamente Expuestas (nacionales, extranjeras y de organismos internacionales), con ruta de aprobación por alta dirección para iniciar o continuar la relación y seguimiento reforzado permanente.</li>
+          <li>Personas Políticamente Expuestas, con dos tratamientos distintos: la <b>PEP extranjera es de riesgo alto por definición</b>; la <b>PEP mexicana</b> se evalúa con factores adicionales que midan si su comportamiento transaccional es razonablemente congruente con sus ingresos, funciones y nivel de responsabilidad. Cuando una PEP además queda en riesgo alto, la operación exige <b>aprobación registrada de un directivo</b>; si quien realiza la Actividad Vulnerable es persona física, debe quedar documentada la razón por la que decidió operar. <span class="rev">corregido</span></li>
           <li>Flujo por alerta: <span class="mono">pendiente → en revisión → desestimada (con justificación documentada) → escalada → aviso generado</span>.</li>
+          <li>Reloj de <b>24 horas</b> para los nuevos Avisos por <b>sospecha</b> (Art. 26 Bis) y por <b>hechos o indicios</b> (Art. 26 Bis 1), contadas desde que se identifican las circunstancias. El plazo corre solo, avisa antes de vencer y escala al Representante Encargado de Cumplimiento. <span class="rev nuevo">nuevo</span></li>
           <li>Ninguna alerta se cierra sin una nota de quién la resolvió, cuándo y por qué.</li>
         </ul>
         <div class="fuente">Sustenta Art. 37 Bis — fracc. IV (PEP), IX (listas) y VI (presentación de avisos).</div>
@@ -541,23 +614,23 @@
       </div>
 
       <h3 id="fases">2.2 Fases de construcción</h3>
-      <p>El Art. 37 da <b>90 días naturales</b> desde el alta y registro para contar con el Manual de Políticas Internas. El sistema se construye en fases para no bloquear ese plazo con una solución sobre-diseñada: primero se fija la metodología (sin ella, ningún sistema tiene qué ejecutar), luego un MVP operable de inmediato, y después se automatiza.</p>
+      <p>El calendario ya no se cuenta en días abstractos sino contra una fecha real: <b>1 de marzo de 2027</b>. La secuencia sigue siendo la misma —primero la metodología, sin ella ningún sistema tiene qué ejecutar; luego algo operable de inmediato; después la automatización que la norma exige—, pero anclada al mes en que ocurre. <span class="rev">recalendarizado</span></p>
       <div class="phases">
         <div class="phase">
-          <div class="when">FASE 0<br>0–30 días</div>
-          <div><h4>Metodología y catálogo de datos</h4><p>Cerrar la metodología de riesgo (sección 3) y el catálogo exacto de Actividades Vulnerables que realiza la empresa. Es el prerrequisito de todo lo demás — sin esto, el Módulo 3 no tiene qué cargar.</p></div>
+          <div class="when">FASE 0<br>ago 2026<br><b>hecha</b></div>
+          <div><h4>Metodología y umbrales</h4><p>Metodología de riesgo definida (sección 3) y tablas de umbrales del Art. 17 y del Art. 32 capturadas de la fuente oficial (sección 5).</p></div>
         </div>
         <div class="phase">
-          <div class="when">FASE 1 · MVP<br>30–90 días</div>
-          <div><h4>Hoja de cálculo estructurada</h4><p>Expedientes, perfil transaccional y motor de scoring en una hoja de cálculo con macros o scripts, y carga manual de listas. Cumple el plazo legal del Art. 37 a bajo costo y sirve de banco de pruebas de la metodología antes de invertir en software.</p></div>
+          <div class="when">FASE 1<br>ago 2026<br><b>hecha</b></div>
+          <div><h4>Hoja de cálculo estructurada</h4><p>Nueve hojas con expedientes, perfil transaccional, motor de scoring, alertas y monitoreo de efectivo. Sirvió para probar la metodología con números reales antes de invertir en software — y para tener algo operable desde ya. Pendiente: aplicarle las correcciones de esta v2.</p></div>
         </div>
         <div class="phase">
-          <div class="when">FASE 2<br>90–180 días</div>
-          <div><h4>Migración a software</h4><p>Plataforma low-code o desarrollo a medida: recordatorios automáticos de vencimiento documental, alertas en tiempo real y control de acceso por rol (operador vs. Representante Encargado de Cumplimiento).</p></div>
+          <div class="when">FASE 2<br>sep 2026 –<br>feb 2027</div>
+          <div><h4>Herramienta low-code</h4><p>El corazón del proyecto y el objeto de la sección 6. Aquí entran las obligaciones que una hoja de cálculo no puede sostener: mecanismos automatizados (Art. 19), reloj de 24 horas, recalificación programada, permisos por rol y bitácora para la auditoría anual de efectividad.</p></div>
         </div>
         <div class="phase">
-          <div class="when">FASE 3<br>180+ días</div>
-          <div><h4>Integración externa</h4><p>Conexión con fuentes externas: actualización automática de listas, validación de RFC/CURP, y generación del Aviso en el formato que exige la autoridad.</p></div>
+          <div class="when">FASE 3<br>mar 2027 →</div>
+          <div><h4>Integración externa</h4><p>Actualización automática de listas, validación de RFC/CURP y generación del Aviso en el formato de la autoridad. Deseable, no exigible para la fecha límite: no se mete al camino crítico.</p></div>
         </div>
       </div>
     </section>
@@ -635,9 +708,9 @@
         <table>
           <thead><tr><th>Banda</th><th>Puntaje</th><th>Régimen de debida diligencia</th></tr></thead>
           <tbody>
-            <tr><td><span class="pill low">Bajo</span></td><td class="num-cell">20 – 45</td><td>Debida diligencia simplificada; validación de identidad e integración estándar del expediente.</td></tr>
-            <tr><td><span class="pill med">Medio</span></td><td class="num-cell">46 – 70</td><td>Debida diligencia estándar, con verificación adicional del origen de los recursos.</td></tr>
-            <tr><td><span class="pill high">Alto</span></td><td class="num-cell">71 – 100</td><td>Debida diligencia reforzada, aprobación de un nivel jerárquico superior y monitoreo continuo.</td></tr>
+            <tr><td><span class="pill low">Bajo</span></td><td class="num-cell">20 – 45</td><td><b>Medidas simplificadas:</b> validación de identidad e integración básica del expediente.</td></tr>
+            <tr><td><span class="pill med">Medio</span></td><td class="num-cell">46 – 70</td><td><b>Expediente completo:</b> documentación íntegra y verificación del origen de los recursos.</td></tr>
+            <tr><td><span class="pill high">Alto</span></td><td class="num-cell">71 – 100</td><td><b>Medidas reforzadas:</b> información adicional sobre la actividad, cuestionario de origen y destino de recursos, monitoreo intensificado y aprobación de un nivel jerárquico superior.</td></tr>
           </tbody>
         </table>
       </div>
@@ -659,13 +732,17 @@
           </tbody>
         </table>
       </div>
+      <div class="callout warn">
+        <span class="callout-title">Corrección respecto a la versión anterior de este plan</span>
+        <p>La v1 proponía revisar cada 1, 2 y 3 años según la banda. Es insuficiente: la regla es reevaluar el Grado de Riesgo <b>al menos cada seis meses</b>, con mayor frecuencia mientras mayor sea el riesgo. La tabla siguiente ya refleja el criterio correcto — y la hoja de cálculo de la Fase 1 debe corregirse en el mismo sentido.</p>
+      </div>
       <div class="table-wrap">
         <table>
           <thead><tr><th>Grado de riesgo</th><th>Periodicidad de revisión</th></tr></thead>
           <tbody>
-            <tr><td><span class="pill low">Bajo</span></td><td>Cada 3 años, o antes si el monitoreo continuo detecta una desviación de perfil.</td></tr>
-            <tr><td><span class="pill med">Medio</span></td><td>Cada 2 años, o antes si el monitoreo continuo detecta una desviación de perfil.</td></tr>
-            <tr><td><span class="pill high">Alto / PEP</span></td><td>Anual, y de inmediato ante cualquier cambio relevante en los datos del cliente o en su comportamiento transaccional.</td></tr>
+            <tr><td><span class="pill low">Bajo</span></td><td>Cada 6 meses (el máximo permitido), o antes si el monitoreo detecta una desviación de perfil.</td></tr>
+            <tr><td><span class="pill med">Medio</span></td><td>Cada 6 meses, o antes ante desviación de perfil o cambio en los datos del cliente.</td></tr>
+            <tr><td><span class="pill high">Alto / PEP</span></td><td>Cada 3 meses, y de inmediato ante cualquier cambio relevante en los datos o en el comportamiento transaccional.</td></tr>
           </tbody>
         </table>
       </div>
@@ -678,7 +755,7 @@
       <h3 id="art37">4.1 Requisitos generales del Art. 37</h3>
       <div class="callout">
         <span class="callout-title">Checklist de forma, antes del contenido</span>
-        <p>· El Manual debe estar listo a más tardar a los <b>90 días naturales</b> del alta y registro (Art. 4).<br>
+        <p>· El Manual debe estar listo a los <b>90 días naturales</b> del alta y registro (Art. 4) — pero si la empresa <b>ya estaba registrada</b>, la fecha aplicable es el <b>1 de marzo de 2027</b> por régimen transitorio. <span class="rev">corregido</span><br>
         · Debe incluir el <b>diseño completo de la metodología de riesgo</b> (Capítulo II Quáter), no solo una referencia a ella.<br>
         · Debe incluir el <b>procedimiento y criterios para abrir, limitar o terminar</b> relaciones comerciales, y ese procedimiento debe ser congruente con la metodología — no puede haber un criterio de terminación que contradiga las bandas de riesgo definidas en la sección 3.<br>
         · Debe estar <b>disponible para la UIF o el SAT</b> cuando lo requieran — el sistema debe poder exportarlo, no solo almacenarlo.</p>
@@ -714,9 +791,40 @@
           <tbody>
             <tr><td class="k">37 Bis 1</td><td>La empresa forma parte de un Grupo Empresarial</td><td>Debe existir una política centralizada de cumplimiento aplicable a todas las filiales y sucursales de propiedad mayoritaria, incluidas las extranjeras, que permita compartir información para mitigar riesgos sin dejar de garantizar el cumplimiento individual de cada filial.</td></tr>
             <tr><td class="k">37 Bis 2</td><td>Existen actos u operaciones que la empresa decide no realizar</td><td>Puede eximirse de establecer políticas para esos supuestos, siempre que quede expresamente así en el Manual; la exención se pierde en cuanto se decida realizar esos actos, y las políticas deben incorporarse antes de la primera operación.</td></tr>
-            <tr><td class="k">37 Bis 3</td><td>El SAT, en supervisión, ordena modificar el Manual</td><td>El Manual debe tener un procedimiento (Cap. 15) que permita incorporar esas modificaciones ordenadas con trazabilidad de quién las solicitó y cuándo se atendieron.</td></tr>
+            <tr><td class="k">37 Bis 3</td><td>El SAT, en supervisión, ordena modificar el Manual</td><td>El Manual debe tener un procedimiento (Cap. 17) que permita incorporar esas modificaciones ordenadas con trazabilidad de quién las solicitó y cuándo se atendieron.</td></tr>
           </tbody>
         </table>
+      </div>
+
+      <h3 id="indice-manual">4.4 Índice del Manual — 17 capítulos <span class="rev">ampliado</span></h3>
+      <p>El Art. 37 Bis fija catorce contenidos, pero no un índice. Integrando además los Arts. 10 Septies, 23 Bis, 23 Ter, 23 Quáter, 23 Quinquies, 39 Bis y 41, la estructura que ordena todo lo exigido son diecisiete capítulos — dos más de los que proponía la v1 de este plan, que omitía <b>mecanismos automatizados</b> y <b>selección de personal</b>, y no daba capítulo propio al beneficiario controlador.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Cap.</th><th>Capítulo</th><th>Contenido</th></tr></thead>
+          <tbody>
+            <tr><td class="k">1</td><td>Objeto y alcance</td><td>Actividades Vulnerables, productos, servicios y operaciones comprendidas.</td></tr>
+            <tr><td class="k">2</td><td>Gobierno y responsabilidades</td><td>Órganos de administración, Representante Encargado de Cumplimiento, áreas responsables.</td></tr>
+            <tr><td class="k">3</td><td>Enfoque Basado en Riesgos</td><td>Metodología, factores, indicadores, medición, mitigantes y tolerancia al riesgo.</td></tr>
+            <tr><td class="k">4</td><td>Identificación del cliente</td><td>Expedientes, documentos, cotejo y actualización.</td></tr>
+            <tr><td class="k">5</td><td>Beneficiario Controlador</td><td>Propiedad, control, cadena de titularidad y documentación de la búsqueda.</td></tr>
+            <tr><td class="k">6</td><td>Clasificación de riesgo</td><td>Bandas, scoring y reevaluaciones.</td></tr>
+            <tr><td class="k">7</td><td>Conocimiento y perfil transaccional</td><td>Perfil inicial, actualización y monitoreo.</td></tr>
+            <tr><td class="k">8</td><td>PEP y clientes de alto riesgo</td><td>Identificación, diligencia reforzada y autorizaciones.</td></tr>
+            <tr><td class="k">9</td><td>Alertas</td><td>Generación, análisis, escalamiento y cierre.</td></tr>
+            <tr><td class="k">10</td><td>Avisos e Informes</td><td>Umbrales, acumulación, plazos y controles.</td></tr>
+            <tr><td class="k">11</td><td>Listas y mecanismos preventivos</td><td>Depuración y tratamiento de coincidencias.</td></tr>
+            <tr><td class="k">12</td><td>Mecanismos automatizados <span class="rev nuevo">nuevo</span></td><td>Funcionalidades, datos, históricos y controles del sistema (Art. 19).</td></tr>
+            <tr><td class="k">13</td><td>Conservación y confidencialidad</td><td>Plazos, accesos y custodia.</td></tr>
+            <tr><td class="k">14</td><td>Capacitación</td><td>Programa anual, evaluación, evidencias y qué ocurre con resultados no satisfactorios.</td></tr>
+            <tr><td class="k">15</td><td>Selección de personal <span class="rev nuevo">nuevo</span></td><td>Calidad técnica, experiencia y honorabilidad; declaraciones sobre antecedentes, delitos patrimoniales e inhabilitaciones.</td></tr>
+            <tr><td class="k">16</td><td>Auditoría y control interno</td><td>Supervisión, auditoría anual de efectividad, hallazgos y remediación.</td></tr>
+            <tr><td class="k">17</td><td>Actualización del Manual</td><td>Periodicidad, responsables y control de versiones.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout">
+        <span class="callout-title">Conservación: no un plazo, una matriz</span>
+        <p>El Manual no debe fijar un plazo único de conservación. La reforma distingue: la información de la <b>metodología de riesgos</b> y los históricos tecnológicos se conservan <b>diez años</b>, mientras que el <b>dictamen de auditoría y sus papeles de trabajo</b> tienen un mínimo de <b>cinco años</b>. El Cap. 13 debe llevar una matriz por tipo de información, y el sistema debe poder aplicarla — de ahí que la retención sea un requisito de plataforma en la sección 6.6. <span class="rev nuevo">nuevo</span></p>
       </div>
     </section>
 
@@ -797,21 +905,251 @@
       </div>
     </section>
 
-    <section id="siguientes">
-      <div class="section-head"><span class="num">06</span><h2>Próximos pasos</h2></div>
-      <p>Antes de empezar a construir, conviene cerrar cinco decisiones — todas alimentan directamente el Módulo 3 y el índice del Manual:</p>
-      <ol class="steps-list">
-        <li><span class="n">1</span> Confirmar cuáles fracciones del Art. 17 y del Art. 32 aplican a la empresa (tablas de la sección 5) para que el Módulo 3 solo cargue los umbrales y límites relevantes.</li>
-        <li><span class="n">2</span> Elegir el vehículo técnico de la Fase 1: hoja de cálculo estructurada, plataforma low-code, o desarrollo a medida.</li>
-        <li><span class="n">3</span> Confirmar si la empresa forma parte de un Grupo Empresarial, para activar o no el Art. 37 Bis 1.</li>
-        <li><span class="n">4</span> Validar o ajustar los pesos y bandas de la metodología de riesgo propuesta en la sección 3 — son un punto de partida razonable, no una obligación normativa fija.</li>
-        <li><span class="n">5</span> Designar al Representante Encargado de Cumplimiento y su rol específico en el flujo de aprobación de alertas y de relaciones con PEP.</li>
+    <section id="fase2">
+      <div class="section-head"><span class="num">06</span><h2>La herramienta (Fase 2)</h2></div>
+      <p>Hasta aquí el plan describía <i>qué</i> debe hacer el sistema. Esta sección dice <b>cómo lo construiría</b> y por qué, para que puedas discutirlo antes de que se escriba una sola pantalla.</p>
+      <p>La tesis es corta: dado que la reforma exige que el Manual describa la operación real y que la operación produzca evidencia, <b>la herramienta no es un archivero con formularios bonitos: es la máquina de evidencia del Manual</b>. Cada obligación del Art. 37 Bis debe poder recorrerse hacia adelante —norma → política escrita → control configurado → operación diaria → registro que lo prueba— y hacia atrás, cuando el auditor pregunte «enséñame que esto se cumplió en marzo». Todo lo que sigue se deriva de ese único requisito.</p>
+
+      <h3 id="por-que">6.1 Por qué la hoja de cálculo deja de bastar</h3>
+      <p>No es que la Fase 1 esté mal hecha —cumple su función y seguirá siendo el banco de pruebas de la metodología—. Es que hay siete obligaciones que una hoja de cálculo <b>estructuralmente</b> no puede sostener, y cada una viene con nombre y apellido normativo.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Lo que exige la norma</th><th>Por qué la hoja no lo sostiene</th><th>Lo que hace la herramienta</th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="k">Mecanismos automatizados de seguimiento y acumulación<br><span style="font-weight:400">Art. 19</span></td>
+              <td>La hoja acumula solo cuando alguien la abre y captura. Si nadie entra en dos semanas, el umbral se cruza en silencio.</td>
+              <td>Acumulación continua por cliente y fracción, con disparo en el momento en que se alcanza el umbral.</td>
+            </tr>
+            <tr>
+              <td class="k">Reevaluar el riesgo al menos cada 6 meses</td>
+              <td>Ninguna celda avisa que un plazo venció. La fecha de próxima revisión se calcula, pero nadie la vigila.</td>
+              <td>Calendario que agenda, recuerda y recalifica solo; más recalificación disparada por evento.</td>
+            </tr>
+            <tr>
+              <td class="k">Aviso dentro de 24 horas<br><span style="font-weight:400">Arts. 26 Bis y 26 Bis 1</span></td>
+              <td>Un reloj no vive en una hoja: el plazo corre aunque nadie abra el archivo ese día.</td>
+              <td>Cronómetro por alerta, aviso antes de vencer y escalamiento automático al Representante Encargado de Cumplimiento.</td>
+            </tr>
+            <tr>
+              <td class="k">Auditoría anual de <i>efectividad</i></td>
+              <td>La hoja no guarda quién cambió qué ni cuándo. Una celda sobrescrita borra la historia sin dejar rastro.</td>
+              <td>Bitácora inmutable por registro: usuario, fecha, valor anterior. Es lo que el auditor va a pedir.</td>
+            </tr>
+            <tr>
+              <td class="k">Confidencialidad y prohibición de avisar al cliente</td>
+              <td>Un archivo se comparte entero: quien lo abre ve los avisos presentados, las alertas y la ficha del beneficiario controlador.</td>
+              <td>Permisos por rol y por campo. El perfil comercial captura clientes pero no ve avisos ni estructura de control.</td>
+            </tr>
+            <tr>
+              <td class="k">Conservación de 10 y 5 años según el tipo</td>
+              <td>Un archivo se sobrescribe, se copia y se pierde. No hay retención diferenciada por tipo de información.</td>
+              <td>Versionado y política de retención aplicada por tipo de registro, no por archivo.</td>
+            </tr>
+            <tr>
+              <td class="k">Depuración contra listas<br><span style="font-weight:400">Art. 37 Bis IX</span></td>
+              <td>La fórmula actual exige coincidencia exacta de texto: <span class="mono">"Jose Perez"</span> no encuentra a <span class="mono">"José Pérez Gómez"</span>.</td>
+              <td>Coincidencia aproximada tolerante a acentos, orden y homónimos, con cola de revisión y disposición documentada de cada coincidencia.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 id="flujo">6.2 Dónde disparan los controles</h3>
+      <p>Esta es la diferencia concreta entre las dos fases: no <i>más</i> campos, sino controles que actúan solos en puntos precisos del recorrido de una operación, y que dejan huella al hacerlo.</p>
+      <figure class="dg">
+        <svg viewBox="0 0 620 630" role="img" aria-label="Recorrido de una operación por el sistema: captura, acumulación, motor de riesgo, alerta y aviso; con controles automáticos que disparan en cada punto y una bitácora que registra todos los pasos.">
+          <defs>
+            <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" class="dg-head"></path>
+            </marker>
+            <marker id="ara" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" class="dg-head-acc"></path>
+            </marker>
+            <marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" class="dg-head-b"></path>
+            </marker>
+          </defs>
+
+          <rect class="dg-box" x="40" y="24" width="300" height="56" rx="5"></rect>
+          <text class="dg-t" x="190" y="48" text-anchor="middle">Operación capturada</text>
+          <text class="dg-s" x="190" y="66" text-anchor="middle">monto · medio de pago · contraparte</text>
+
+          <rect class="dg-box" x="40" y="124" width="300" height="56" rx="5"></rect>
+          <text class="dg-t" x="190" y="148" text-anchor="middle">Acumulación por periodo</text>
+          <text class="dg-s" x="190" y="166" text-anchor="middle">por cliente y fracción</text>
+
+          <rect class="dg-box" x="40" y="224" width="300" height="56" rx="5"></rect>
+          <text class="dg-t" x="190" y="248" text-anchor="middle">Motor de riesgo</text>
+          <text class="dg-s" x="190" y="266" text-anchor="middle">recalifica ≤ 6 meses · o por evento</text>
+
+          <rect class="dg-box" x="40" y="324" width="300" height="56" rx="5"></rect>
+          <text class="dg-t" x="190" y="348" text-anchor="middle">Alerta</text>
+          <text class="dg-s" x="190" y="366" text-anchor="middle">responsable · plazo · justificación</text>
+
+          <rect class="dg-box" x="40" y="424" width="300" height="56" rx="5"></rect>
+          <text class="dg-t" x="190" y="448" text-anchor="middle">Aviso a la UIF</text>
+          <text class="dg-s" x="190" y="466" text-anchor="middle">acuse conservado</text>
+
+          <line class="dg-line" x1="190" y1="80" x2="190" y2="120" marker-end="url(#ar)"></line>
+          <text class="dg-l" x="204" y="106">registra y suma</text>
+          <line class="dg-line" x1="190" y1="180" x2="190" y2="220" marker-end="url(#ar)"></line>
+          <text class="dg-l" x="204" y="206">supera umbral · Art. 17</text>
+          <line class="dg-line" x1="190" y1="280" x2="190" y2="320" marker-end="url(#ar)"></line>
+          <text class="dg-l" x="204" y="306">riesgo alto o desviación</text>
+          <line class="dg-line" x1="190" y1="380" x2="190" y2="420" marker-end="url(#ar)"></line>
+          <text class="dg-l" x="204" y="406">sospecha → 24 h · 26 Bis</text>
+
+          <rect class="dg-acc-box" x="390" y="30" width="200" height="44" rx="5"></rect>
+          <text class="dg-acc-t" x="400" y="48">Bloqueo preventivo</text>
+          <text class="dg-acc-t" x="400" y="63">límite efectivo · Art. 32</text>
+          <line class="dg-acc" x1="390" y1="52" x2="344" y2="52" marker-end="url(#ara)"></line>
+
+          <rect class="dg-acc-box" x="390" y="230" width="200" height="44" rx="5"></rect>
+          <text class="dg-acc-t" x="400" y="248">Metodología versionada</text>
+          <text class="dg-acc-t" x="400" y="263">Art. 10 Septies</text>
+          <line class="dg-acc" x1="390" y1="252" x2="344" y2="252" marker-end="url(#ara)"></line>
+
+          <rect class="dg-acc-box" x="390" y="330" width="200" height="44" rx="5"></rect>
+          <text class="dg-acc-t" x="400" y="348">Listas y PEP</text>
+          <text class="dg-acc-t" x="400" y="363">Art. 37 Bis IX</text>
+          <line class="dg-acc" x1="390" y1="352" x2="344" y2="352" marker-end="url(#ara)"></line>
+
+          <line class="dg-dash" x1="20" y1="52" x2="20" y2="586"></line>
+          <line class="dg-dash" x1="20" y1="52" x2="40" y2="52"></line>
+          <line class="dg-dash" x1="20" y1="152" x2="40" y2="152"></line>
+          <line class="dg-dash" x1="20" y1="252" x2="40" y2="252"></line>
+          <line class="dg-dash" x1="20" y1="352" x2="40" y2="352"></line>
+          <line class="dg-dash" x1="20" y1="452" x2="40" y2="452"></line>
+          <line class="dg-dash" x1="20" y1="586" x2="36" y2="586" marker-end="url(#arb)"></line>
+
+          <rect class="dg-band" x="40" y="560" width="540" height="52" rx="5"></rect>
+          <text class="dg-band-t" x="310" y="584" text-anchor="middle">Bitácora inmutable</text>
+          <text class="dg-band-s" x="310" y="600" text-anchor="middle">usuario · fecha · valor anterior — la evidencia de la auditoría anual</text>
+        </svg>
+        <figcaption>Los recuadros del centro son el recorrido de una operación; los de la derecha, en rojo, son los controles que disparan solos —ninguno depende de que alguien se acuerde—. La línea punteada de la izquierda es lo que hace auditable al sistema: cada paso escribe en la bitácora.</figcaption>
+      </figure>
+
+      <h3 id="modelo-datos">6.3 Modelo de datos</h3>
+      <p>Antes de elegir plataforma conviene fijar las entidades, porque son lo que sobrevive a un cambio de herramienta. Se agrupan en cinco bloques:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Bloque</th><th>Entidades</th></tr></thead>
+          <tbody>
+            <tr><td class="k">Núcleo</td><td>Cliente o Usuaria · Beneficiario Controlador · Documento del expediente</td></tr>
+            <tr><td class="k">Operación</td><td>Operación · Perfil transaccional esperado · Acumulado por periodo</td></tr>
+            <tr><td class="k">Riesgo</td><td>Metodología (versionada) · Factor e indicador · Calificación de riesgo (histórica)</td></tr>
+            <tr><td class="k">Vigilancia</td><td>Lista y coincidencia · Alerta · Aviso</td></tr>
+            <tr><td class="k">Gobierno</td><td>Usuario y rol · Bitácora · Capacitación · Hallazgo de auditoría · Versión del Manual</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Cinco decisiones de modelado marcan la diferencia entre un sistema auditable y una base de datos bonita. Las dejo explícitas porque son difíciles de revertir después:</p>
+      <ol>
+        <li><b>La calificación de riesgo es historia, no un campo del cliente.</b> Cada recalificación crea un registro nuevo con su fecha, su motivo y la versión de metodología que la produjo. Si se sobrescribe, se pierde exactamente lo que la auditoría de efectividad quiere ver.</li>
+        <li><b>La metodología es un dato versionado, no configuración escondida en el código.</b> Cambiar un peso no debe alterar retroactivamente calificaciones ya emitidas: cada calificación apunta a la versión vigente cuando se calculó. Además, editarla exige aprobación del Representante Encargado de Cumplimiento.</li>
+        <li><b>El beneficiario controlador es una entidad propia, con criterio y evidencia.</b> No dos columnas del cliente: la cascada del Art. 23 Quinquies obliga a registrar <i>por cuál de los tres escalones</i> se llegó a esa persona y con qué documento se sostiene.</li>
+        <li><b>El acumulado se deriva, nunca se captura.</b> Se recalcula del registro de operaciones, para que el número corresponda <i>exactamente</i> a la regla escrita en el Manual — que es lo que el Art. 19 pide demostrar.</li>
+        <li><b>Alerta y Aviso son entidades distintas.</b> No toda alerta termina en aviso, y el aviso tiene su propio reloj, su acuse y su plazo de conservación. Fundirlas obliga después a una migración dolorosa.</li>
       </ol>
-      <p>Con esas cinco decisiones cerradas, el siguiente paso es construir la Fase 1: la hoja de cálculo o el software con los seis módulos, la metodología cargada como parámetros, y el índice del Manual ya redactado capítulo por capítulo conforme a la matriz de la sección 4.2.</p>
+
+      <h3 id="roles">6.4 Roles y confidencialidad</h3>
+      <p>Los permisos no son una comodidad administrativa: son el mecanismo con el que se cumple la prohibición de informar al cliente sobre avisos, requerimientos y aseguramientos, y la protección de la estructura de control del beneficiario controlador. Por eso el modelo de roles se define ahora y no al final.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Rol</th><th>Qué hace</th><th>Qué no puede ver ni hacer</th></tr></thead>
+          <tbody>
+            <tr><td class="k">Capturista comercial</td><td>Da de alta clientes y captura operaciones.</td><td>No ve alertas, avisos, coincidencias de lista ni la ficha del beneficiario controlador.</td></tr>
+            <tr><td class="k">Analista de cumplimiento</td><td>Integra expedientes, analiza alertas, resuelve coincidencias de listas.</td><td>No edita la metodología ni presenta avisos por sí solo.</td></tr>
+            <tr><td class="k">Representante Encargado de Cumplimiento</td><td>Aprueba la metodología y sus versiones, cierra alertas escaladas, presenta Avisos, atiende requerimientos.</td><td>No puede alterar la bitácora — nadie puede.</td></tr>
+            <tr><td class="k">Directivo autorizador</td><td>Aprueba o rechaza el inicio o continuación de relaciones con PEP y clientes de riesgo alto, dejando su decisión registrada.</td><td>No opera el sistema día a día; ve solo el expediente que debe autorizar.</td></tr>
+            <tr><td class="k">Auditor</td><td>Lectura completa, incluidas bitácoras y evidencia, para la auditoría anual.</td><td>No modifica ningún registro.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 id="pantallas">6.5 Pantallas</h3>
+      <p>Siete pantallas cubren la operación completa. Deliberadamente pocas: cada una corresponde a un momento real de trabajo, no a una tabla de la base de datos.</p>
+      <ul>
+        <li><b>Tablero de cumplimiento</b> — lo que necesita atención hoy: plazos por vencer, alertas abiertas, revisiones de riesgo agendadas, documentos vencidos.</li>
+        <li><b>Expediente 360 del cliente</b> — identificación, beneficiario controlador, perfil, operaciones, historial de calificaciones y alertas, en una sola vista.</li>
+        <li><b>Bandeja de alertas</b> — con el reloj visible y el escalamiento a la vista.</li>
+        <li><b>Cola de avisos</b> — los de umbral y los de 24 horas, con su acuse y su estado.</li>
+        <li><b>Panel de metodología</b> — pesos, indicadores y bandas; versionado y con aprobación obligatoria antes de entrar en vigor.</li>
+        <li><b>Depuración de listas</b> — coincidencias por revisar y decisión documentada de cada una.</li>
+        <li><b>Evidencia y auditoría</b> — la matriz obligación → control → responsable → evidencia, que es literalmente lo que el auditor recorrerá.</li>
+      </ul>
+
+      <h3 id="stack">6.6 Plataforma</h3>
+      <p>Los requisitos de cumplimiento acotan la decisión más de lo que parece: hacen falta permisos por campo, bitácora que el propio usuario no pueda alterar y retención diferenciada a diez años. Eso descarta algunas opciones populares como sistema de registro, aunque sirvan para un piloto.</p>
+      <div class="stack-grid">
+        <div class="stack-card pick">
+          <h4>Microsoft Power Platform <span class="verdict">recomendada si usan M365</span></h4>
+          <p>Dataverse como base, Power Apps para las pantallas, Power Automate para los relojes y recordatorios.</p>
+          <div class="pro">Permisos por tabla, fila y columna; bitácora de auditoría nativa; retención configurable.</div>
+          <div class="pro">Si la empresa ya paga Microsoft 365, la curva y el costo incremental son bajos.</div>
+          <div class="con">Licenciamiento por usuario que conviene dimensionar antes de comprometerse.</div>
+        </div>
+        <div class="stack-card pick">
+          <h4>Postgres + Retool <span class="verdict">recomendada si no usan M365</span></h4>
+          <p>Base de datos real (Supabase sirve bien) con la lógica en su lugar, y las pantallas armadas sobre ella.</p>
+          <div class="pro">Control total del versionado, la retención y la bitácora; sin techo funcional.</div>
+          <div class="pro">Los datos son portables: no quedas atado a la plataforma.</div>
+          <div class="con">Requiere alguien con perfil técnico para el mantenimiento.</div>
+        </div>
+        <div class="stack-card">
+          <h4>Google AppSheet <span class="verdict">alternativa razonable</span></h4>
+          <p>Buena opción si la operación ya vive en Google Workspace.</p>
+          <div class="pro">Rápida de construir, muy buena en captura desde celular.</div>
+          <div class="con">Control de auditoría y retención más débil; hay que compensarlo con procedimiento.</div>
+        </div>
+        <div class="stack-card">
+          <h4>Airtable + Softr <span class="verdict">solo para piloto</span></h4>
+          <p>La más rápida de armar y la más tentadora.</p>
+          <div class="pro">Se ve funcionando en días.</div>
+          <div class="con">Permisos por campo limitados y sin bitácora inmutable real: no la usaría como sistema de registro de avisos ni de beneficiario controlador.</div>
+        </div>
+      </div>
+      <p>Mi recomendación depende de un dato que todavía no tengo: <b>qué suite ofimática usa hoy la empresa</b>. Si es Microsoft 365, Power Platform gana por integración y por controles nativos de auditoría. Si no, iría a Postgres con Retool, que además deja los datos portables. Lo que no recomendaría es montar el sistema de registro sobre Airtable, por más rápido que sea empezar.</p>
+
+      <h3 id="ruta">6.7 Ruta al 1 de marzo de 2027</h3>
+      <p>Veintiséis semanas, en bloques mensuales con entregable verificable. El orden no es negociable: el modelo de datos antes que las pantallas, y la evidencia antes que los adornos.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Mes</th><th>Entregable</th><th>Cómo se verifica</th></tr></thead>
+          <tbody>
+            <tr><td class="k">Sep 2026</td><td>Decisiones cerradas (sección 7), plataforma elegida y correcciones de la v2 aplicadas a la hoja de cálculo.</td><td>La hoja recalcula revisiones a 6 y 3 meses.</td></tr>
+            <tr><td class="k">Oct 2026</td><td>Modelo de datos, expedientes y beneficiario controlador con cascada y evidencia.</td><td>Se puede dar de alta un cliente real de principio a fin.</td></tr>
+            <tr><td class="k">Nov 2026</td><td>Perfil transaccional completo y acumulación automática contra umbrales.</td><td>Una operación capturada mueve el acumulado sin intervención.</td></tr>
+            <tr><td class="k">Dic 2026</td><td>Motor de riesgo con metodología versionada y recalificación programada.</td><td>Cambiar un peso no altera calificaciones ya emitidas.</td></tr>
+            <tr><td class="k">Ene 2027</td><td>Alertas, reloj de 24 horas, avisos y depuración de listas.</td><td>Una alerta por sospecha escala sola antes de vencer.</td></tr>
+            <tr><td class="k">Feb 2027</td><td>Bitácora, evidencia, capacitación, migración de datos y Manual final alineado al sistema.</td><td>Un recorrido de auditoría completo, de la obligación a la evidencia.</td></tr>
+            <tr><td class="k">1 mar 2027</td><td><b>Manual actualizado y sistema operando.</b></td><td>Fecha límite del régimen transitorio.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout">
+        <span class="callout-title">Un riesgo de calendario que conviene nombrar</span>
+        <p>Febrero concentra la migración de datos, el cierre del Manual y cualquier retraso acumulado, justo antes de la fecha límite. Si algo se atrasa, la variable de ajuste debe ser la Fase 3 (integraciones externas), nunca la evidencia ni la bitácora — sin ellas el sistema funciona pero no demuestra nada, que es precisamente lo que la reforma sanciona.</p>
+      </div>
+    </section>
+
+    <section id="siguientes">
+      <div class="section-head"><span class="num">07</span><h2>Decisiones pendientes</h2></div>
+      <p>Seis decisiones bloquean el arranque de la Fase 2. Ninguna requiere trabajo de tu parte más allá de responder — pero sin ellas, construir sería adivinar:</p>
+      <ol class="steps-list">
+        <li><span class="n">1</span> <b>¿Qué suite ofimática usa la empresa?</b> Es lo que decide entre Power Platform y Postgres + Retool (sección 6.6). Es la única decisión que bloquea el mes de octubre.</li>
+        <li><span class="n">2</span> <b>¿Qué fracciones del Art. 17 y del Art. 32 le aplican?</b> Define qué umbrales carga el sistema y cuáles sobran (tablas de la sección 5).</li>
+        <li><span class="n">3</span> <b>¿La empresa ya estaba registrada antes de la reforma?</b> Confirma si la fecha límite es el 1 de marzo de 2027 o los 90 días desde el alta.</li>
+        <li><span class="n">4</span> <b>¿Forma parte de un Grupo Empresarial?</b> Activa o no el Art. 37 Bis 1 y la posibilidad de políticas centralizadas.</li>
+        <li><span class="n">5</span> <b>¿Hay operaciones que deliberadamente no realiza?</b> El Art. 37 Bis 2 permite eximirse de esos procedimientos, pero <i>solo</i> si queda expresamente documentado en el Manual — es una oportunidad de simplificar que hay que ejercer por escrito.</li>
+        <li><span class="n">6</span> <b>¿Quién es el Representante Encargado de Cumplimiento y quién el directivo autorizador?</b> Son dos roles distintos en el sistema (sección 6.4) y el segundo es requisito normativo para operar con PEP y clientes de riesgo alto.</li>
+      </ol>
+      <p>Con esas respuestas, la Fase 2 arranca en el orden de la sección 6.7. Mientras tanto, hay trabajo que no depende de ellas y puede empezar de inmediato: aplicar a la hoja de cálculo de la Fase 1 las correcciones de esta v2 —periodicidad de revisión, origen y destino de recursos en el perfil, y la cascada del beneficiario controlador—, para que el banco de pruebas de la metodología ya refleje la norma correcta.</p>
     </section>
 
     <footer class="doc-footer">
-      Documento de planeación — no constituye asesoría legal. Umbrales de identificación, Aviso y restricción al efectivo (secciones 5.1–5.3) tomados del Portal de Prevención de Lavado de Dinero del SAT; se recalculan cada febrero con el nuevo valor de la UMA.
+      Documento de planeación — no constituye asesoría legal. Umbrales de identificación, Aviso y restricción al efectivo (secciones 5.1–5.3) tomados del Portal de Prevención de Lavado de Dinero del SAT; se recalculan cada febrero con el nuevo valor de la UMA. Versión 2 (2 sep 2026): incorpora el régimen transitorio al 1 de marzo de 2027, la reevaluación de riesgo al menos semestral, la cascada del beneficiario controlador, el plazo de 24 horas de los Arts. 26 Bis y 26 Bis 1, y la visión de la herramienta de la Fase 2.
     </footer>
 
   </main>
